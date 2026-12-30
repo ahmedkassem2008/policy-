@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موسوعة العلوم السياسية | المحاضرات 6 إلى 11 - إعداد أحمد قاسم</title>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            creamCard: '#FFFFFF',
+            navy: '#1B2A4A',
+            navyLight: '#2A3F6D',
+            gold: '#C5A059',
+            goldLight: '#DEC083',
+            slateText: '#2D3748',
+            darkBg: '#0F172A',
+            darkCard: '#1E293B',
+            darkBorder: '#334155'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #C5A059 0%, #DFBE7B 100%);
+    }
+    .navy-gradient {
+      background: linear-gradient(135deg, #1B2A4A 0%, #263B66 100%);
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #C5A05980; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+    .table-wrap { overflow-x: auto; }
+    table th, table td { white-space: normal; }
+  </style>
+</head>
+<body class="bg-cream text-slateText dark:bg-darkBg dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-darkCard/90 backdrop-blur-md border-b border-gold/25 dark:border-darkBorder shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Brand -->
+        <button onclick="navigate('home')" class="flex items-center gap-3 text-right focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl navy-gradient flex items-center justify-center shadow-md border border-gold/40 shrink-0">
+            <span class="text-gold text-xl font-black">⚖</span>
+          </div>
+          <div class="leading-tight">
+            <h1 class="text-sm sm:text-base font-extrabold text-navy dark:text-goldLight">موسوعة العلوم السياسية</h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">المحاضرات 6 – 11 | إعداد: أحمد قاسم</p>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1.5 bg-cream dark:bg-darkBg p-1.5 rounded-2xl border border-gold/20 dark:border-darkBorder">
+          <button onclick="navigate('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all">الرئيسية</button>
+          <button onclick="navigate('summaries')" data-nav="summaries" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all">الملخصات</button>
+          <button onclick="navigate('questions')" data-nav="questions" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all">بنك الأسئلة (300)</button>
+          <button onclick="navigate('exams')" data-nav="exams" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all">النماذج التجريبية</button>
+        </nav>
+
+        <!-- Controls: Dark Mode & Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <button id="themeToggle" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري"
+            class="p-2.5 rounded-xl bg-cream dark:bg-darkBg border border-gold/30 dark:border-darkBorder text-navy dark:text-gold hover:scale-105 transition-transform shadow-sm">
+            <span id="themeIcon" class="text-lg">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <nav class="flex md:hidden items-center justify-between gap-1 pb-3 overflow-x-auto">
+        <button onclick="navigate('home')" data-nav="home" class="nav-btn flex-1 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all">الرئيسية</button>
+        <button onclick="navigate('summaries')" data-nav="summaries" class="nav-btn flex-1 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all">الملخصات</button>
+        <button onclick="navigate('questions')" data-nav="questions" class="nav-btn flex-1 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all">الأسئلة (300)</button>
+        <button onclick="navigate('exams')" data-nav="exams" class="nav-btn flex-1 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all">النماذج</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- ==================== SECTION 1: HOME ==================== -->
+    <section id="section-home" class="fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl navy-gradient text-white p-6 sm:p-10 lg:p-12 shadow-xl border border-gold/30">
+        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold/40 text-goldLight text-xs sm:text-sm font-bold backdrop-blur-sm">
+            <span>🎓</span>
+            <span>إعداد: أحمد قاسم</span>
+            <span class="opacity-50">|</span>
+            <span>مدخل إلى العلوم السياسية</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black leading-snug sm:leading-tight">
+            موسوعة العلوم السياسية:
+            <span class="text-goldLight block mt-1">الخلاصة الأكاديمية للمحاضرات 6 إلى 11</span>
+          </h2>
+
+          <p class="text-sm sm:text-lg text-slate-200 leading-relaxed font-medium">
+            أهلاً بك في برلمان المذاكرة... هنا هنفرم المحاضرات من 6 لـ 11 ونخليك تدخل الامتحان وإنت واثق زي مونتسكيو وهو بيكتب «روح القوانين»! بلاش قلق من الكونفيدرالية والفيدرالية واللوردات؛ كل سؤال هنا متصمملك بالشرح العلمي المفصل: <span class="text-goldLight font-bold">الصح صح ليه؟ والغلط غلط ليه؟</span>
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="navigate('summaries')" class="px-6 py-3 rounded-2xl gold-gradient text-navy font-extrabold text-sm sm:text-base shadow-lg hover:brightness-105 transition-all">
+              📚 ابدأ بالملخصات
+            </button>
+            <button onclick="navigate('questions')" class="px-6 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-sm sm:text-base transition-all">
+              🧠 ادخل بنك الأسئلة (300)
+            </button>
+            <button onclick="navigate('exams')" class="px-6 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-gold/40 font-bold text-sm sm:text-base transition-all">
+              📝 حل النماذج التجريبية
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="bg-white dark:bg-darkCard rounded-2xl p-5 border border-gold/20 dark:border-darkBorder shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-cream dark:bg-darkBg flex items-center justify-center text-2xl mb-3 border border-gold/20">📖</div>
+          <p class="text-2xl sm:text-3xl font-black text-navy dark:text-goldLight">6</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold mt-1">وحدات مركزة (6 إلى 11)</p>
+        </div>
+        <div class="bg-white dark:bg-darkCard rounded-2xl p-5 border border-gold/20 dark:border-darkBorder shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-cream dark:bg-darkBg flex items-center justify-center text-2xl mb-3 border border-gold/20">🎯</div>
+          <p class="text-2xl sm:text-3xl font-black text-navy dark:text-goldLight">300</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold mt-1">سؤال متدرج ومشروح (50/فصل)</p>
+        </div>
+        <div class="bg-white dark:bg-darkCard rounded-2xl p-5 border border-gold/20 dark:border-darkBorder shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-cream dark:bg-darkBg flex items-center justify-center text-2xl mb-3 border border-gold/20">⏱️</div>
+          <p class="text-2xl sm:text-3xl font-black text-navy dark:text-goldLight">2</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold mt-1">نموذج امتحان كامل (50/نموذج)</p>
+        </div>
+        <div class="bg-white dark:bg-darkCard rounded-2xl p-5 border border-gold/20 dark:border-darkBorder shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-cream dark:bg-darkBg flex items-center justify-center text-2xl mb-3 border border-gold/20">💡</div>
+          <p class="text-2xl sm:text-3xl font-black text-navy dark:text-goldLight">100%</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold mt-1">شرح علمي: صح ليه وغلط ليه</p>
+        </div>
+      </div>
+
+      <!-- Comedic Roadmap -->
+      <div class="bg-white dark:bg-darkCard rounded-3xl p-6 sm:p-8 border border-gold/20 dark:border-darkBorder shadow-sm">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-2xl">🗺️</span>
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-navy dark:text-goldLight">خريطة الفرم السريع للامتحان</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ازاي تقفل المادة بأقل مجهود وأعلى تركيز؟</p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl bg-cream dark:bg-darkBg border border-gold/15 dark:border-darkBorder">
+            <span class="inline-block px-3 py-1 rounded-full bg-navy text-goldLight text-xs font-bold mb-3">الخطوة 1</span>
+            <h4 class="font-extrabold text-navy dark:text-white mb-2">اقرأ الملخصات والجداول</h4>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">المحاضرات من 6 لـ 11 متقسمة جداول مقارنة ومفاهيم أساسية عشان عينك تلقط الفرق بين الفيدرالية والكونفيدرالية في ثانيتين.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-cream dark:bg-darkBg border border-gold/15 dark:border-darkBorder">
+            <span class="inline-block px-3 py-1 rounded-full bg-navy text-goldLight text-xs font-bold mb-3">الخطوة 2</span>
+            <h4 class="font-extrabold text-navy dark:text-white mb-2">افرم بنك الأسئلة (300 سؤال)</h4>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">50 سؤال لكل محاضرة (25 اختيار + 25 صح وغلط) بتصحيح فوري وشرح علمي لكل اختيار ليه صح وليه غلط.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-cream dark:bg-darkBg border border-gold/15 dark:border-darkBorder">
+            <span class="inline-block px-3 py-1 rounded-full bg-navy text-goldLight text-xs font-bold mb-3">الخطوة 3</span>
+            <h4 class="font-extrabold text-navy dark:text-white mb-2">جرب نفسك في النماذج</h4>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">وضع الامتحان بيخفي الإجابات لحد ما تخلص الـ 50 سؤال وتدوس «إنهاء الامتحان»، وبعدها تشوف درجتك والمراجعة الكاملة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: SUMMARIES ==================== -->
+    <section id="section-summaries" class="hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy dark:text-goldLight">📚 قسم الملخصات الأكاديمية</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">مبنية بدقة على الكتاب والمحاضرات من 6 إلى 11</p>
+        </div>
+      </div>
+
+      <!-- Summary Tabs -->
+      <div id="summaryTabs" class="flex flex-wrap gap-2"></div>
+
+      <!-- Summary Content Area -->
+      <div id="summaryContent" class="bg-white dark:bg-darkCard rounded-3xl p-5 sm:p-8 border border-gold/20 dark:border-darkBorder shadow-sm space-y-6"></div>
+    </section>
+
+    <!-- ==================== SECTION 3: QUESTION BANK ==================== -->
+    <section id="section-questions" class="hidden fade-in space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy dark:text-goldLight">🧠 بنك الأسئلة المتدرج (300 سؤال)</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">50 سؤالاً لكل محاضرة (25 اختيار من متعدد + 25 صح أو خطأ) مع شرح: الصح صح ليه والغلط غلط ليه</p>
+        </div>
+        <!-- Live Score Card -->
+        <div class="flex items-center gap-4 bg-white dark:bg-darkCard px-5 py-3 rounded-2xl border border-gold/25 dark:border-darkBorder shadow-sm">
+          <div class="text-center">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-bold">تم حله</p>
+            <p id="qAnsweredCount" class="text-lg font-black text-navy dark:text-white">0 / 50</p>
+          </div>
+          <div class="w-px h-8 bg-gold/30"></div>
+          <div class="text-center">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-bold">إجابات صحيحة</p>
+            <p id="qCorrectCount" class="text-lg font-black text-emerald-600 dark:text-emerald-400">0</p>
+          </div>
+          <button onclick="resetChapterQuiz()" class="mr-2 px-3 py-1.5 rounded-xl bg-cream dark:bg-darkBg border border-gold/30 text-xs font-bold text-navy dark:text-goldLight hover:bg-gold/10">إعادة الفصل</button>
+        </div>
+      </div>
+
+      <!-- Chapter Selector -->
+      <div id="qChapterTabs" class="flex flex-wrap gap-2"></div>
+
+      <!-- Filter & Progress -->
+      <div class="bg-white dark:bg-darkCard rounded-2xl p-4 border border-gold/20 dark:border-darkBorder flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setQFilter('all')" data-qfilter="all" class="qfilter-btn px-4 py-1.5 rounded-xl text-xs font-bold transition-all">الكل (50)</button>
+          <button onclick="setQFilter('mcq')" data-qfilter="mcq" class="qfilter-btn px-4 py-1.5 rounded-xl text-xs font-bold transition-all">اختيار من متعدد (25)</button>
+          <button onclick="setQFilter('tf')" data-qfilter="tf" class="qfilter-btn px-4 py-1.5 rounded-xl text-xs font-bold transition-all">صح أو خطأ (25)</button>
+        </div>
+        <div class="flex-1 sm:max-w-xs">
+          <div class="flex justify-between text-[11px] font-bold mb-1">
+            <span>تقدمك في الفصل</span>
+            <span id="qProgressText">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-cream dark:bg-darkBg rounded-full overflow-hidden border border-gold/20">
+            <div id="qProgressBar" class="h-full gold-gradient transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions List -->
+      <div id="questionsList" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== SECTION 4: MOCK EXAMS ==================== -->
+    <section id="section-exams" class="hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy dark:text-goldLight">📝 النماذج التجريبية بأسلوب الدكتور</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">وضع الامتحان: الإجابات مخفية حتى تضغط «إنهاء الامتحان وتصحيح النموذج»</p>
+        </div>
+      </div>
+
+      <!-- Exam Selector -->
+      <div class="flex flex-wrap gap-3">
+        <button onclick="selectExam(1)" id="examTab1" class="px-6 py-3 rounded-2xl font-extrabold text-sm transition-all border">النموذج الأول (50 سؤالاً)</button>
+        <button onclick="selectExam(2)" id="examTab2" class="px-6 py-3 rounded-2xl font-extrabold text-sm transition-all border">النموذج الثاني (50 سؤالاً)</button>
+      </div>
+
+      <!-- Exam Status / Result Banner -->
+      <div id="examResultBanner" class="hidden rounded-3xl p-6 navy-gradient text-white border border-gold/40 shadow-lg"></div>
+
+      <!-- Exam Controls -->
+      <div class="bg-white dark:bg-darkCard rounded-2xl p-4 border border-gold/20 dark:border-darkBorder flex flex-wrap items-center justify-between gap-3">
+        <p id="examProgressInfo" class="text-sm font-bold text-navy dark:text-goldLight">تم الإجابة على 0 من 50 سؤالاً</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="submitExam()" id="submitExamBtn" class="px-5 py-2.5 rounded-xl gold-gradient text-navy font-extrabold text-sm shadow hover:brightness-105 transition-all">إنهاء الامتحان وتصحيح النموذج</button>
+          <button onclick="resetExam()" class="px-4 py-2.5 rounded-xl bg-cream dark:bg-darkBg border border-gold/30 text-navy dark:text-white font-bold text-sm hover:bg-gold/10 transition-all">إعادة الامتحان</button>
+        </div>
+      </div>
+
+      <!-- Exam Questions List -->
+      <div id="examQuestionsList" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-gold/25 dark:border-darkBorder bg-white dark:bg-darkCard py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+      <p class="text-sm font-extrabold text-navy dark:text-goldLight">موسوعة العلوم السياسية — المحاضرات 6 إلى 11</p>
+      <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">إعداد: <span class="text-navy dark:text-gold">أحمد قاسم</span> | بالتوفيق في الامتحان 🎓</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Data & Logic -->
+  <script>
+    /* ============================================================
+       1. COMEDIC FEEDBACK MESSAGES
+       ============================================================ */
+    const correctJokes = [
+      "عاش يا بطل! مونتسكيو نفسه كان هيقف يسقفلك 👏",
+      "الله ينور! إجابة نموذجية تجيب الـ A+ وإنت نايم 😎",
+      "صح الصح! واضح إنك فاهم سياسة ومش بتهبد ✨",
+      "ممتاز! لو كنت في برلمان إنجلترا كانوا عينوك رئيس وزراء 🇬🇧",
+      "برافو عليك! دقة عالية تليق بدكتور المادة 🎯"
+    ];
+    const wrongJokes = [
+      "يا خبر! لأ دي وقعت منك، بس ولا يهمك ركز في الشرح 👇",
+      "لأ يا نجم، الإجابة دي محتاجة إعادة نظر... اقرأ السبب تحت 👀",
+      "هدّي اللعب! ده فخ في الامتحان، كويس إنك وقعت فيه هنا مش هناك 😅",
+      "غلط يا صديقي، جون لوك زعل منك بس هيتصالح أول ما تقرأ الشرح 🤝"
+    ];
+    const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+    /* ============================================================
+       2. SUMMARIES DATA (Chapters 6 to 11 + Quick Review)
+       ============================================================ */
+    const summariesData = {
+      6: {
+        title: "المحاضرة 6: الأيديولوجية الليبرالية والماركسية",
+        html: `
+          <div class="space-y-6">
+            <div class="p-4 rounded-2xl bg-cream dark:bg-darkBg border-r-4 border-gold">
+              <h4 class="font-extrabold text-navy dark:text-goldLight mb-1">تعريف الأيديولوجية</h4>
+              <p class="text-sm leading-relaxed">منظومة من الأفكار المذهبية المتكاملة تستهدف تنظيم المجتمع في قطاعاته السياسية والاقتصادية والاجتماعية وغيرها، كما تقدم رؤية لما يتعين أن يكون عليه العالم.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-5">
+              <div class="p-5 rounded-2xl bg-cream dark:bg-darkBg border border-gold/20">
+                <h4 class="text-lg font-extrabold text-navy dark:text-goldLight mb-3">أولاً: الليبرالية (التعددية)</h4>
+                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-3">الرواد: جون لوك • مونتسكيو • جون ستيوارت ميل</p>
+                <ul class="space-y-2 text-sm leading-relaxed list-disc list-inside">
+                  <li><strong>سياسياً:</strong> تعدد الآراء والمصالح والتنظيمات مشروع؛ حرية الرأي والفكر والعقيدة والتعبير (التظاهر والإضراب) والتنظيم (الأحزاب والنقابات) والإعلام الحر.</li>
+                  <li><strong>اقتصادياً:</strong> الرأسمالية، تقديس الملكية الخاصة، المنافسة، اقتصاد السوق (العرض والطلب)، الدولة «حارسة الليل» (أمن + قانون + بنية أساسية فقط). الشعار: <em>«دعه يعمل دعه يمر»</em>.</li>
+                  <li><strong>اجتماعياً:</strong> المجتمع الطبقي من 3 طبقات (غنية – وسطى – فقيرة).</li>
+                  <li><strong>دولياً:</strong> عالم متعدد الدول بتعدد القوميات.</li>
+                </ul>
+              </div>
+              <div class="p-5 rounded-2xl bg-cream dark:bg-darkBg border border-gold/20">
+                <h4 class="text-lg font-extrabold text-navy dark:text-goldLight mb-3">ثانياً: الماركسية (الفلسفة المادية)</h4>
+                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-3">الرواد: كارل ماركس • فريدريك إنجلز • لينين (ثورة 1917)</p>
+                <ul class="space-y-2 text-sm leading-relaxed list-disc list-inside">
+                  <li><strong>أساسها الفلسفي:</strong> مادية وإلحادية، لا تعترف بعالم الروح، والقبر هو نهاية الحياة.</li>
+                  <li><strong>التاريخ والدولة:</strong> التاريخ صراع على ملكية أدوات الإنتاج بين الملاك (المستغلين) والكادحين (المستغلين). الدولة ظاهرة عارضة مؤقتة مرتبطة بالملكية الخاصة.</li>
+                  <li><strong>المآل الحتمي:</strong> انتصار البروليتاريا → ديكتاتورية البروليتاريا (انتقالية) → الشيوعية (طبقة واحدة + ملكية عامة + موت الدولة تلقائياً).</li>
+                  <li><strong>التطبيق السوفيتي (1917–1991):</strong> فكر وحزب ورجل واحد، ملكية الدولة. الشعار الاقتصادي: <em>«من كل على قدر طاقته ولكل في حدود حاجته»</em>. الشعار الدولي (الأممية): <em>«يا عمال العالم اتحدوا»</em>.</li>
+                </ul>
+                <p class="mt-3 text-xs p-2.5 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-700/40">
+                  <strong>ملاحظة هامة:</strong> المحاضرة تؤرخ البيان الشيوعي (المانيفستو) بعام <strong>1847</strong>، بينما يُعرف تاريخياً بنشره عام 1848.
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      7: {
+        title: "المحاضرة 7: نظرية الدولة",
+        html: `
+          <div class="space-y-6">
+            <div>
+              <h4 class="font-extrabold text-navy dark:text-goldLight mb-3">أولاً: عناصر (مقومات) الدولة الثلاثة</h4>
+              <div class="table-wrap rounded-2xl border border-gold/25 dark:border-darkBorder overflow-hidden">
+                <table class="w-full text-sm text-right">
+                  <thead class="navy-gradient text-white">
+                    <tr>
+                      <th class="p-3 font-bold">العنصر</th>
+                      <th class="p-3 font-bold">الركن المادي</th>
+                      <th class="p-3 font-bold">الركن المعنوي</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gold/15 dark:divide-darkBorder">
+                    <tr class="bg-white dark:bg-darkCard">
+                      <td class="p-3 font-bold text-navy dark:text-goldLight">التجمع البشري (الشعب)</td>
+                      <td class="p-3">التجمع الغريزي الفطري للبشر</td>
+                      <td class="p-3">وعي أعضاء الجماعة بهدف تجمعهم (المصلحة العليا)</td>
+                    </tr>
+                    <tr class="bg-cream/60 dark:bg-darkBg/60">
+                      <td class="p-3 font-bold text-navy dark:text-goldLight">الإقليم</td>
+                      <td class="p-3">قطعة الأرض (المساحة الجغرافية)</td>
+                      <td class="p-3">الارتباط كـ«الوطن» ودار السلام (ظهور: نحن مقابل هم)</td>
+                    </tr>
+                    <tr class="bg-white dark:bg-darkCard">
+                      <td class="p-3 font-bold text-navy dark:text-goldLight">السلطة السياسية</td>
+                      <td class="p-3">احتكار الحاكمين لأدوات الإكراه المادي</td>
+                      <td class="p-3">الشرعية والخيرية (تصور الأفراد أنه خير يحقق المجتمع الهادئ)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-cream dark:bg-darkBg border border-gold/20">
+                <h5 class="font-extrabold text-navy dark:text-goldLight mb-2">1) الدستورية (سيادة القانون)</h5>
+                <p class="text-xs sm:text-sm leading-relaxed">الدولة شخصية اعتبارية (صاحبة السلطة، لها حق التقاضي وذمة مالية مستقلة)، والحكومة جهاز عضوي يمارس السلطة لحسابها. <strong>مبدأ الاستمرار:</strong> تغير الحكومة لا يلغي ديون أو التزامات الدولة.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-cream dark:bg-darkBg border border-gold/20">
+                <h5 class="font-extrabold text-navy dark:text-goldLight mb-2">2) التجانس القومي</h5>
+                <p class="text-xs sm:text-sm leading-relaxed">العامل الرئيسي هو <strong>رغبة السكان في الحياة المشتركة</strong> (بوحدة الأصل/اللغة/الدين كمصر والسعودية وتونس واليابان، أو بوحدة المصالح كـ<strong>أمريكا</strong> بظاهرة القبول العام و<strong>سويسرا</strong> 4 أجناس منها الرومانشي).</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-cream dark:bg-darkBg border border-gold/20">
+                <h5 class="font-extrabold text-navy dark:text-goldLight mb-2">3) السيادة (جان بودان)</h5>
+                <p class="text-xs sm:text-sm leading-relaxed">صاغها الفرنسي جان بودان في «الكتب الستة عن الدولة» بالقرن 16. وهي انفراد الدولة بإصدار قراراتها داخل إقليمها (وعاء السيادة) ورفض الخضوع لسلطة خارجية. دولياً: نستخدم مصطلح <strong>«الجماعة الدولية»</strong> لا المجتمع الدولي.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-darkCard border border-gold/20">
+              <h5 class="font-extrabold text-navy dark:text-goldLight mb-2">أمثلة المجتمعات متنوعة العرقيات التي تفككت أو عانت من صراعات</h5>
+              <p class="text-xs sm:text-sm leading-relaxed"><strong>الاتحاد السوفيتي</strong> (تفكك 25 ديسمبر 1991 إلى 15 دولة: سلافية، آسيا الوسطى، القوقاز، البلطيق + مولدوفا) • <strong>يوغسلافيا</strong> • <strong>لبنان</strong> (حرب أهلية 1975–1990) • <strong>السودان</strong> (أكثر من 750 عرقية و114 لغة مكتوبة) • <strong>الهند</strong> • <strong>إثيوبيا</strong> (انفصال إريتريا 1993) • <strong>رواندا</strong> (مذبحة الهوتو والتوتسي 1994) • <strong>العراق</strong>.</p>
+            </div>
+          </div>
+        `
+      },
+      8: {
+        title: "المحاضرة 8: الفيدرالية ومدخل النظم السياسية",
+        html: `
+          <div class="space-y-6">
+            <div class="p-4 rounded-2xl bg-cream dark:bg-darkBg border-r-4 border-gold">
+              <h4 class="font-extrabold text-navy dark:text-goldLight mb-1">قانونا جورج سل (الفرنسي) في ظاهرة الفيدرالية</h4>
+              <p class="text-sm leading-relaxed"><strong>قانون الذاتية</strong> (حرص كل دولة على استقلالها) إذا غلب → <strong>اتحاد كونفيدرالي</strong>. <strong>قانون التراكب</strong> (الاتجاه للاتحاد مع الغير) إذا غلب → <strong>دولة فيدرالية</strong>.</p>
+            </div>
+            <div class="table-wrap rounded-2xl border border-gold/25 dark:border-darkBorder overflow-hidden">
+              <table class="w-full text-sm text-right">
+                <thead class="navy-gradient text-white">
+                  <tr>
+                    <th class="p-3 font-bold">وجه المقارنة</th>
+                    <th class="p-3 font-bold">الاتحاد الكونفيدرالي</th>
+                    <th class="p-3 font-bold">الدولة الفيدرالية</th>
+                    <th class="p-3 font-bold">اللامركزية الإدارية</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gold/15 dark:divide-darkBorder">
+                  <tr class="bg-white dark:bg-darkCard">
+                    <td class="p-3 font-bold">تُطبق في / أداة النشأة</td>
+                    <td class="p-3">تنشأ بمعاهدة (استقلالي/تعاهدي)</td>
+                    <td class="p-3">تنشأ بدستور (دولة مركبة)</td>
+                    <td class="p-3">دولة بسيطة (مثل مصر)</td>
+                  </tr>
+                  <tr class="bg-cream/60 dark:bg-darkBg/60">
+                    <td class="p-3 font-bold">الشخص الدولي / المراكز</td>
+                    <td class="p-3">لا ينشأ شخص جديد، تحتفظ الدول بسيادتها</td>
+                    <td class="p-3">ينشأ شخص واحد، وتتعدد مراكز السلطة داخلياً</td>
+                    <td class="p-3">مركز واحد للسلطة (الحكومة المركزية)</td>
+                  </tr>
+                  <tr class="bg-white dark:bg-darkCard">
+                    <td class="p-3 font-bold">الاختصاصات المحلية</td>
+                    <td class="p-3">هيئة مشتركة للدفاع غالباً</td>
+                    <td class="p-3">أصيلة من الدستور (حكومات منتخبة)</td>
+                    <td class="p-3">مفوضة (محافظون يعينهم المركز)</td>
+                  </tr>
+                  <tr class="bg-cream/60 dark:bg-darkBg/60">
+                    <td class="p-3 font-bold">المسمى / المثال</td>
+                    <td class="p-3">اتحاد الجمهوريات العربية 1971</td>
+                    <td class="p-3">الحكم المحلي / اللامركزية السياسية (أمريكا)</td>
+                    <td class="p-3">الإدارة المحلية (مصر)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-cream dark:bg-darkBg border border-gold/20">
+                <h5 class="font-extrabold text-navy dark:text-goldLight mb-2">معاني كلمة «الحكومة» الخمسة</h5>
+                <ol class="text-xs sm:text-sm space-y-1 list-decimal list-inside">
+                  <li>الجهاز العضوي الممارس للسلطة لحساب الدولة.</li>
+                  <li>المؤسسة التنفيذية.</li>
+                  <li>مجموع المؤسستين التشريعية والتنفيذية معاً.</li>
+                  <li>الطبيعة الأيديولوجية للنظام (الحكومة الماركسية في كوبا).</li>
+                  <li>الوزارة في النظم البرلمانية.</li>
+                </ol>
+              </div>
+              <div class="p-4 rounded-2xl bg-cream dark:bg-darkBg border border-gold/20">
+                <h5 class="font-extrabold text-navy dark:text-goldLight mb-2">الضبط السياسي</h5>
+                <p class="text-xs sm:text-sm leading-relaxed">حالة المجتمع الهادئ المستقر، وهي ظاهرة ثابتة خالدة تستند إلى: <strong>التميز السياسي</strong> (انقسام لحاكمين ومحكومين) + <strong>السلطة السياسية</strong> (احتكار الإكراه الشرعي الخير) لتحقيق السلام الداخلي والأمن الخارجي.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      9: {
+        title: "المحاضرة 9: المؤسسة والنظام السياسي ومبادئ النظم الليبرالية",
+        html: `
+          <div class="space-y-6">
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-cream dark:bg-darkBg border border-gold/20">
+                <h5 class="font-extrabold text-navy dark:text-goldLight mb-1">القرار السياسي مقابل الإداري</h5>
+                <p class="text-xs sm:text-sm leading-relaxed">السياسي <strong>عام مجرد</strong> يخاطب الكافة بأوصافهم (صنع قوانين ولوائح). الإداري يخاطب <strong>أشخاصاً بذواتهم</strong> تطبيقاً للقانون.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-cream dark:bg-darkBg border border-gold/20">
+                <h5 class="font-extrabold text-navy dark:text-goldLight mb-1">الوظيفة القضائية</h5>
+                <p class="text-xs sm:text-sm leading-relaxed"><strong>ليست وظيفة سياسية</strong>؛ لأنها تفصل في منازعات محددة تطبيقاً للقانون، فهي حَكم بين السلطات وضمير المجتمع.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-cream dark:bg-darkBg border border-gold/20">
+                <h5 class="font-extrabold text-navy dark:text-goldLight mb-1">الوظيفة العسكرية</h5>
+                <p class="text-xs sm:text-sm leading-relaxed"><strong>السياسيون</strong> يتخذون قرار الحرب، و<strong>العسكريون</strong> يديرونها دون تدخل في السياسة (روح الاحتراف العسكري).</p>
+              </div>
+            </div>
+            <div class="table-wrap rounded-2xl border border-gold/25 dark:border-darkBorder overflow-hidden">
+              <table class="w-full text-sm text-right">
+                <thead class="navy-gradient text-white">
+                  <tr>
+                    <th class="p-3 font-bold">المبدأ الليبرالي</th>
+                    <th class="p-3 font-bold">المصدر</th>
+                    <th class="p-3 font-bold">أهم التفاصيل</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gold/15 dark:divide-darkBorder">
+                  <tr class="bg-white dark:bg-darkCard">
+                    <td class="p-3 font-bold text-navy dark:text-goldLight">1) مبدأ الشرعية (الدستورية)</td>
+                    <td class="p-3">مونتسكيو الفرنسي</td>
+                    <td class="p-3">سيادة القانون والدستور (بطاقة هوية الدولة). التدرج: <strong>دستور ← قوانين ← لوائح تنفيذية</strong>. الدساتير: مكتوبة (الأمريكي)/عرفية (الإنجليزي) • مرنة (تعديل عادي)/جامدة (جمعية تأسيسية).</td>
+                  </tr>
+                  <tr class="bg-cream/60 dark:bg-darkBg/60">
+                    <td class="p-3 font-bold text-navy dark:text-goldLight">2) مبدأ سيادة الأمة</td>
+                    <td class="p-3">جون لوك الإنجليزي</td>
+                    <td class="p-3">السيادة للأمة (النظام النيابي). <strong>الوكالة التمثيلية:</strong> النائب يمثل الأمة كلها ولا يقدم كشف حساب ولا يُقال من ناخبيه.</td>
+                  </tr>
+                  <tr class="bg-white dark:bg-darkCard">
+                    <td class="p-3 font-bold text-navy dark:text-goldLight">3) مبدأ فصل السلطات</td>
+                    <td class="p-3">مونتسكيو (روح القوانين)</td>
+                    <td class="p-3">تتفق النظم الليبرالية في <strong>البعدين التنظيميين</strong> (الوظيفي والعضوي) وتختلف في <strong>البعد القانوني</strong>: تعاون (برلماني إنجليزي) • استقلال (رئاسي أمريكي) • تبعية (حكومة الجمعية السويسري).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      10: {
+        title: "المحاضرة 10: نماذج النظم السياسية الليبرالية",
+        html: `
+          <div class="table-wrap rounded-2xl border border-gold/25 dark:border-darkBorder overflow-hidden">
+            <table class="w-full text-sm text-right">
+              <thead class="navy-gradient text-white">
+                <tr>
+                  <th class="p-3 font-bold">وجه المقارنة</th>
+                  <th class="p-3 font-bold">البرلماني (الإنجليزي)</th>
+                  <th class="p-3 font-bold">الرئاسي (الأمريكي)</th>
+                  <th class="p-3 font-bold">شبه الرئاسي (الفرنسي 1962)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gold/15 dark:divide-darkBorder">
+                <tr class="bg-white dark:bg-darkCard">
+                  <td class="p-3 font-bold">التشريعية</td>
+                  <td class="p-3">البرلمان: اللوردات (نبلاء/وراثة وبدأ انتخاب جزء) + العموم (منتخب/برجوازية)</td>
+                  <td class="p-3">الكونجرس: الشيوخ (يمثل الولايات) + النواب (وحدة الشعب)</td>
+                  <td class="p-3">البرلمان (يجمع خصائص النظامين وأقرب للبرلماني)</td>
+                </tr>
+                <tr class="bg-cream/60 dark:bg-darkBg/60">
+                  <td class="p-3 font-bold">التنفيذية</td>
+                  <td class="p-3">ثنائية: الملك (يملك ولا يحكم، لا يُسأل) + الوزارة (الأغلبية المطلقة 50%+1، مسؤولة تضامنياً وفردياً)</td>
+                  <td class="p-3">أحادية: الرئيس وحده (لا وزارة مستقلة). يُسأل سياسياً أمام الأمة، وجنائياً فقط أمام الكونجرس</td>
+                  <td class="p-3">ثنائية (من البرلماني): رئيس منتخب باختصاصات تنفيذية واسعة (من الرئاسي) + وزارة</td>
+                </tr>
+                <tr class="bg-white dark:bg-darkCard">
+                  <td class="p-3 font-bold">العلاقة القانونية</td>
+                  <td class="p-3">تداخل عضوي (الوزير غير العضو يحضر دون تصويت) + تعاون وظيفي + وقف القوة بالقوة (سحب ثقة / حل وزاري ورئاسي)</td>
+                  <td class="p-3">الأصل: <strong>الاستقلال</strong>. استثناءات: للرئيس الاعتراض التوقيفي واقتراح القوانين؛ وللكونجرس المعاهدات والميزانية وتعيين القضاة والسفراء وإعلان الحرب</td>
+                  <td class="p-3">تداخل عضوي وتعاون وظيفي ووقف القوة بالقوة (توازن القوى) مع تعاظم دور الرئيس</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      11: {
+        title: "المحاضرة 11: الحياة السياسية",
+        html: `
+          <div class="space-y-6">
+            <div class="p-4 rounded-2xl bg-cream dark:bg-darkBg border-r-4 border-gold">
+              <p class="text-sm leading-relaxed"><strong>الحياة السياسية:</strong> تفاعل القوى الرسمية (التشريعية والتنفيذية) وغير الرسمية (الأحزاب، جماعات الضغط، الرأي العام) لتحقيق الاتزان السياسي.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-5">
+              <div class="p-5 rounded-2xl bg-cream dark:bg-darkBg border border-gold/20 space-y-2 text-sm">
+                <h4 class="font-extrabold text-navy dark:text-goldLight text-base">الأحزاب السياسية</h4>
+                <p>هدفها <strong>سياسي</strong> (المجتمع كله) ووسيلتها <strong>سياسية</strong> (الانتخابات).</p>
+                <ul class="list-disc list-inside space-y-1">
+                  <li><strong>أحزاب البرامج (الثنائية):</strong> متشابهة ليبرالياً، كأمريكا (ديمقراطي/جمهوري) وبريطانيا (عمال/محافظون).</li>
+                  <li><strong>أحزاب الأيديولوجيات (التعددية):</strong> متباينة فكرياً من اليمين لليسار (إيطاليا وفرنسا) → حكومات ائتلافية هشة.</li>
+                  <li><strong>الحزب الواحد (الشمولية):</strong> الاتحاد السوفيتي (1917–1991)، النازية بألمانيا (1933–1945)، الفاشية بإيطاليا (1922–1945).</li>
+                </ul>
+              </div>
+              <div class="p-5 rounded-2xl bg-cream dark:bg-darkBg border border-gold/20 space-y-2 text-sm">
+                <h4 class="font-extrabold text-navy dark:text-goldLight text-base">جماعات الضغط واللوبي</h4>
+                <p><strong>جماعات الضغط (المصالح):</strong> سياسية الوسيلة، <strong>غير سياسية الهدف</strong> (مصالح فئوية مادية كالأجور أو معنوية كحقوق المرأة). وسائل مشروعة (دعاية، تظاهر سلمي، إضراب، دعم مرشحين) وغير مشروعة (اغتيال، رشوة، عنف).</p>
+                <p><strong>اللوبي:</strong> ظاهرة تنفرد بها <strong>أمريكا</strong>؛ مكاتب محترفة للضغط على الكونجرس لحساب ممولين (مثل إيباك ومنتجو السلاح).</p>
+              </div>
+            </div>
+            <div class="table-wrap rounded-2xl border border-gold/25 dark:border-darkBorder overflow-hidden">
+              <table class="w-full text-sm text-right">
+                <thead class="navy-gradient text-white">
+                  <tr>
+                    <th class="p-3 font-bold">معيار تصنيف الرأي العام</th>
+                    <th class="p-3 font-bold">الأنواع والأمثلة</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gold/15 dark:divide-darkBorder">
+                  <tr class="bg-white dark:bg-darkCard">
+                    <td class="p-3 font-bold">النطاق الجغرافي</td>
+                    <td class="p-3">محلي (تنظيم الأسرة بمصر) • إقليمي (القضية الفلسطينية عربياً) • عالمي (جوانتانامو)</td>
+                  </tr>
+                  <tr class="bg-cream/60 dark:bg-darkBg/60">
+                    <td class="p-3 font-bold">الظهور / العلنية</td>
+                    <td class="p-3">ظاهر (أنفلونزا الطيور) • كامن/مستتر (شيعة العراق من صدام خوفاً)</td>
+                  </tr>
+                  <tr class="bg-white dark:bg-darkCard">
+                    <td class="p-3 font-bold">الديمومة / الاستمرار</td>
+                    <td class="p-3">دائم (الإسلاموفوبيا) • مؤقت (ارتفاع أسعار الوقود)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      review: {
+        title: "مراجعة سريعة: أهم الأسماء والتواريخ",
+        html: `
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="table-wrap rounded-2xl border border-gold/25 dark:border-darkBorder overflow-hidden">
+              <table class="w-full text-sm text-right">
+                <thead class="navy-gradient text-white"><tr><th class="p-3">الاسم</th><th class="p-3">يرتبط بـ</th></tr></thead>
+                <tbody class="divide-y divide-gold/15 dark:divide-darkBorder">
+                  <tr class="bg-white dark:bg-darkCard"><td class="p-3 font-bold">جون لوك</td><td class="p-3">الليبرالية ومبدأ سيادة الأمة</td></tr>
+                  <tr class="bg-cream/60 dark:bg-darkBg/60"><td class="p-3 font-bold">مونتسكيو</td><td class="p-3">الشرعية وفصل السلطات («روح القوانين»)</td></tr>
+                  <tr class="bg-white dark:bg-darkCard"><td class="p-3 font-bold">ماركس وإنجلز</td><td class="p-3">الماركسية والمانيفستو الشيوعي</td></tr>
+                  <tr class="bg-cream/60 dark:bg-darkBg/60"><td class="p-3 font-bold">لينين</td><td class="p-3">قائد الثورة البلشفية 1917</td></tr>
+                  <tr class="bg-white dark:bg-darkCard"><td class="p-3 font-bold">جان بودان</td><td class="p-3">صائغ مفهوم السيادة (القرن 16)</td></tr>
+                  <tr class="bg-cream/60 dark:bg-darkBg/60"><td class="p-3 font-bold">جورج سل</td><td class="p-3">قانونا الذاتية والتراكب (الفيدرالية)</td></tr>
+                  <tr class="bg-white dark:bg-darkCard"><td class="p-3 font-bold">شارل ديجول</td><td class="p-3">تعديل الدستور الفرنسي 1962</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap rounded-2xl border border-gold/25 dark:border-darkBorder overflow-hidden">
+              <table class="w-full text-sm text-right">
+                <thead class="navy-gradient text-white"><tr><th class="p-3">التاريخ</th><th class="p-3">الحدث</th></tr></thead>
+                <tbody class="divide-y divide-gold/15 dark:divide-darkBorder">
+                  <tr class="bg-white dark:bg-darkCard"><td class="p-3 font-bold">1847</td><td class="p-3">المانيفستو الشيوعي (حسب المحاضرة؛ تاريخياً 1848)</td></tr>
+                  <tr class="bg-cream/60 dark:bg-darkBg/60"><td class="p-3 font-bold">1917 / 1924</td><td class="p-3">الثورة البلشفية / دستور الاتحاد السوفيتي</td></tr>
+                  <tr class="bg-white dark:bg-darkCard"><td class="p-3 font-bold">1962</td><td class="p-3">تعديل ديجول للدستور الفرنسي (شبه الرئاسي)</td></tr>
+                  <tr class="bg-cream/60 dark:bg-darkBg/60"><td class="p-3 font-bold">1971</td><td class="p-3">اتحاد الجمهوريات العربية (كونفيدرالي)</td></tr>
+                  <tr class="bg-white dark:bg-darkCard"><td class="p-3 font-bold">1975–1990</td><td class="p-3">الحرب الأهلية اللبنانية</td></tr>
+                  <tr class="bg-cream/60 dark:bg-darkBg/60"><td class="p-3 font-bold">1991</td><td class="p-3">تفكك الاتحاد السوفيتي إلى 15 دولة (25 ديسمبر)</td></tr>
+                  <tr class="bg-white dark:bg-darkCard"><td class="p-3 font-bold">1993 / 1994</td><td class="p-3">انفصال إريتريا / مذابح رواندا</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    /* ============================================================
+       3. QUESTION BANK DATA (300 Questions: 6 Chapters x 50 Questions)
+       Each item: { type: 'mcq'|'tf', q, opts, ans, why }
+       ============================================================ */
+    const questionBank = {
+      6: [
+        { type:'mcq', q:"الأيديولوجية هي:", opts:["آراء متفرقة","منظومة أفكار مذهبية متكاملة لتنظيم المجتمع","رؤية اقتصادية بحتة","قواعد قانونية مؤقتة"], ans:1, why:"الصح (ب) لأنه تعريف المحاضرة. الغلط: (أ) تنفي التكامل، (ج) تحصرها في الاقتصاد، (د) تخلطها بالقانون." },
+        { type:'mcq', q:"من رواد الأيديولوجية الليبرالية:", opts:["ماركس","إنجلز","لينين","جون لوك"], ans:3, why:"الصح (د) جون لوك (ومعه مونتسكيو وميل). الغلط: الثلاثة الآخرون رواد الماركسية." },
+        { type:'mcq', q:"المعنى الجوهري لليبرالية هو:", opts:["التعددية","المركزية","الأممية","الشمولية"], ans:0, why:"الصح (أ) التعددية. الغلط: الأممية ماركسية، والشمولية والمركزية نقيض التعدد." },
+        { type:'mcq', q:"المقولة السياسية الرئيسية لليبرالية:", opts:["تعدد الآراء والمصالح والتنظيمات مشروع","الحزب الواحد","إلغاء النقابات","سلطة البروليتاريا"], ans:0, why:"الصح (أ). الغلط: (ب، د) من الماركسية، (ج) تنفي حرية التنظيم." },
+        { type:'mcq', q:"ليس من الحريات الليبرالية:", opts:["حرية الرأي","حق الإضراب","الحزب الواحد المهيمن","الإعلام الحر"], ans:2, why:"الصح (ج) لأنه ينفي التعددية. الغلط: (أ، ب، د) حريات ليبرالية أصيلة." },
+        { type:'mcq', q:"ترتبط الليبرالية اقتصادياً بـ:", opts:["الملكية العامة","الرأسمالية","الاقتصاد الموجه","إلغاء السوق"], ans:1, why:"الصح (ب) الرأسمالية. الغلط: الباقي سمات اشتراكية تقيد السوق." },
+        { type:'mcq', q:"«الدولة حارسة الليل» هي التي:", opts:["تسعر السلع","تستثمر وتوزع","توفر الأمن وتنفذ القانون والبنية الأساسية","تدير المصانع"], ans:2, why:"الصح (ج). الغلط: الباقي تدخل اقتصادي ترفضه الليبرالية." },
+        { type:'mcq', q:"شعار الليبرالية الاقتصادي الشهير:", opts:["يا عمال العالم اتحدوا","من كل على قدر طاقته","دعه يعمل دعه يمر","السلطة للشعب"], ans:2, why:"الصح (ج). الغلط: (أ، ب) ماركسيان، (د) ليس الشعار الاقتصادي." },
+        { type:'mcq', q:"المجتمع في الفكر الليبرالي هو مجتمع:", opts:["لا طبقي","طبقي من غنية ووسطى وفقيرة","عمال وفلاحين فقط","بلا فوارق"], ans:1, why:"الصح (ب). الغلط: الباقي تصورات ماركسية." },
+        { type:'mcq', q:"تتصور الليبرالية العالم دولياً:", opts:["عالم متعدد الدول بتعدد القوميات","دولة بروليتارية عالمية","أممية شيوعية","بلا حدود"], ans:0, why:"الصح (أ). الغلط: (ب، ج، د) أفكار أممية ماركسية." },
+        { type:'mcq', q:"صدر المانيفستو الشيوعي (حسب المحاضرة) عام:", opts:["1789","1847","1917","1991"], ans:1, why:"الصح (ب) 1847 (وتاريخياً 1848). الغلط: 1789 الثورة الفرنسية، 1917 البلشفية، 1991 التفكك." },
+        { type:'mcq', q:"قائد الثورة البلشفية في روسيا عام 1917:", opts:["مونتسكيو","جون ستيوارت ميل","لينين","إنجلز"], ans:2, why:"الصح (ج). الغلط: (أ، ب) ليبراليان، وإنجلز رفيق ماركس ولم يقد الثورة." },
+        { type:'mcq', q:"تُعد الماركسية فلسفة مادية لأنها:", opts:["تؤمن بعالم الروح","لا ترى حقيقة إلا في المادة","مثالية","تؤمن بالآخرة"], ans:1, why:"الصح (ب). الغلط: الباقي عكس المادية الإلحادية." },
+        { type:'mcq', q:"تاريخ البشرية عند ماركس صراع على:", opts:["الأفكار","الدبلوماسية","ملكية أدوات الإنتاج","الحريات الفردية"], ans:2, why:"الصح (ج). الغلط: الباقي ليس محرك التاريخ عند ماركس." },
+        { type:'mcq', q:"ملاك أدوات الإنتاج في الماركسية هم:", opts:["المستغلون (البرجوازية)","الكادحون","البروليتاريا","الطبقة الوسطى"], ans:0, why:"الصح (أ). الغلط: (ب، ج) هم المستغلون الكادحون." },
+        { type:'mcq', q:"الدولة عند الماركسية ظاهرة:", opts:["أزلية","عارضة مؤقتة ترتبط بالملكية الخاصة","محايدة","ضمانة للحريات"], ans:1, why:"الصح (ب). الغلط: (أ) تنفي زوالها، (ج) تنفي أنها أداة قمع، (د) نظرة ليبرالية." },
+        { type:'mcq', q:"المرحلة الانتقالية بعد انتصار البروليتاريا:", opts:["ديمقراطية ليبرالية","دولة رفاهية","ديكتاتورية البروليتاريا","رأسمالية وطنية"], ans:2, why:"الصح (ج) لتصفية الطبقات المستغلة. الغلط: الباقي يبقي الرأسمالية." },
+        { type:'mcq', q:"الغاية النهائية للماركسية هي:", opts:["الشيوعية","مجتمع طبقي","نظام تعددي","إمبراطورية"], ans:0, why:"الصح (أ) طبقة واحدة وملكية عامة وموت الدولة تلقائياً. الغلط: الباقي يبقي الطبقات أو السلطة." },
+        { type:'mcq', q:"عُرفت روسيا بالاتحاد السوفيتي منذ دستور:", opts:["1917","1924","1847","1991"], ans:1, why:"الصح (ب). الغلط: 1917 الثورة، 1847 المانيفستو، 1991 التفكك." },
+        { type:'mcq', q:"التطبيق السياسي الماركسي يقوم على:", opts:["تعددية حزبية","فكر واحد وحزب واحد ورجل واحد","صحافة مستقلة","فصل الحزب عن الدولة"], ans:1, why:"الصح (ب). الغلط: الباقي ملامح ليبرالية." },
+        { type:'mcq', q:"ليس من التطبيق الاقتصادي الماركسي:", opts:["الملكية العامة","احتكار الدولة","السوق الحر","من كل على قدر طاقته"], ans:2, why:"الصح (ج) ليبرالي. الغلط: الباقي من صميم التطبيق الماركسي." },
+        { type:'mcq', q:"المجتمع في التطبيق الماركسي:", opts:["طبقي ثلاثي","لا طبقي (البروليتاريا)","إقطاعي","تعددي"], ans:1, why:"الصح (ب). الغلط: (أ، د) ليبرالي، (ج) سابق للرأسمالية." },
+        { type:'mcq', q:"نص الدستور السوفيتي على أنه دولة:", opts:["البرجوازية","العمال والفلاحين","الطبقة الوسطى","تحالف ليبرالي"], ans:1, why:"الصح (ب). الغلط: الباقي طبقات معادية للفكرة." },
+        { type:'mcq', q:"رؤية الماركسية في المجال الدولي:", opts:["قوميات مستقلة","الأممية البروليتارية","توازن القوى","عولمة السوق"], ans:1, why:"الصح (ب). الغلط: (أ) ليبرالي، (ج، د) ليست من الفكر الماركسي هنا." },
+        { type:'mcq', q:"«من كل على قدر ....... ولكل في حدود حاجته»:", opts:["علمه","ثروته","طاقته","دخله"], ans:2, why:"الصح (ج) طاقته (نص الشعار). الغلط: الباقي ليس من الشعار." },
+        { type:'tf', q:"الأيديولوجية أفكار عشوائية غير مترابطة.", ans:false, why:"خطأ: لأنها منظومة أفكار مذهبية متكاملة." },
+        { type:'tf', q:"تقدم الأيديولوجية رؤية لما يجب أن يكون عليه العالم.", ans:true, why:"صح: هذا جزء أساسي من تعريفها في المحاضرة." },
+        { type:'tf', q:"ماركس ومونتسكيو ولوك من رواد الليبرالية.", ans:false, why:"خطأ: ماركس رائد الماركسية، بينما لوك ومونتسكيو وميل رواد الليبرالية." },
+        { type:'tf', q:"الليبرالية ترتبط بمفهوم التعددية.", ans:true, why:"صح: التعددية هي المعنى الجوهري لليبرالية." },
+        { type:'tf', q:"تقوم الليبرالية على نظام الحزب الواحد.", ans:false, why:"خطأ: تقوم على التعددية الحزبية." },
+        { type:'tf', q:"من الحريات الليبرالية حق التظاهر والإضراب.", ans:true, why:"صح: ضمن حرية التعبير." },
+        { type:'tf', q:"حرية العقيدة في الليبرالية تشمل الدينية والسياسية.", ans:true, why:"صح: نص المحاضرة." },
+        { type:'tf', q:"ترفض الليبرالية نظام الملكية الخاصة.", ans:false, why:"خطأ: بل تقدس الملكية الخاصة." },
+        { type:'tf', q:"الاقتصاد الحر يقوم على قانون العرض والطلب.", ans:true, why:"صح: هذه آلية اقتصاديات السوق." },
+        { type:'tf', q:"«حارسة الليل» تعني تسعير الدولة للسلع.", ans:false, why:"خطأ: يقتصر دورها على الأمن والقانون والبنية الأساسية فقط." },
+        { type:'tf', q:"شعار «دعه يعمل دعه يمر» شعار ليبرالي.", ans:true, why:"صح: يعبر عن عدم تدخل الدولة اقتصادياً." },
+        { type:'tf', q:"ترتبط الليبرالية بالمجتمع اللاطبقي.", ans:false, why:"خطأ: ترتبط بالمجتمع الطبقي (غنية، وسطى، فقيرة)." },
+        { type:'tf', q:"تتصور الليبرالية عالماً متعدد الدول بتعدد القوميات.", ans:true, why:"صح: رؤيتها الدولية." },
+        { type:'tf', q:"إنجلز هو قائد ثورة 1917 في روسيا.", ans:false, why:"خطأ: القائد هو لينين." },
+        { type:'tf', q:"الماركسية لا ترى حقيقة إلا في المادة.", ans:true, why:"صح: أساسها الفلسفي المادي." },
+        { type:'tf', q:"الماركسية تؤمن بالحياة الآخرة.", ans:false, why:"خطأ: فلسفة إلحادية ترى القبر نهاية الحياة." },
+        { type:'tf', q:"التاريخ عند ماركس صراع على أدوات الإنتاج.", ans:true, why:"صح: محور نظريته." },
+        { type:'tf', q:"الدولة عند ماركس ظاهرة دائمة أزلية.", ans:false, why:"خطأ: عارضة مؤقتة تزول بزوال الملكية الخاصة." },
+        { type:'tf', q:"الدولة أنشأها المستغلون لقمع الكادحين.", ans:true, why:"صح: لحماية ملكيتهم الخاصة." },
+        { type:'tf', q:"توقع ماركس انتصار البرجوازية في النهاية.", ans:false, why:"خطأ: توقع انتصار البروليتاريا حتماً." },
+        { type:'tf', q:"ديكتاتورية البروليتاريا مرحلة انتقالية.", ans:true, why:"صح: لتصفية الطبقات المستغلة." },
+        { type:'tf', q:"في مرحلة الشيوعية تتعزز السلطة السياسية.", ans:false, why:"خطأ: تنتفي الحاجة إليها وتموت تلقائياً." },
+        { type:'tf', q:"عُرفت روسيا بالاتحاد السوفيتي منذ دستور 1948.", ans:false, why:"خطأ: منذ دستور 1924." },
+        { type:'tf', q:"الدستور السوفيتي نص على أنه دولة العمال والفلاحين.", ans:true, why:"صح: نص المحاضرة." },
+        { type:'tf', q:"الماركسية تسعى لعزل الدول القومية عن بعضها.", ans:false, why:"خطأ: تسعى للأممية البروليتارية (يا عمال العالم اتحدوا)." }
+      ],
+      7: [
+        { type:'mcq', q:"عدد عناصر (مقومات) الدولة الرئيسية:", opts:["عنصران","3 عناصر","4 عناصر","5 عناصر"], ans:1, why:"الصح (ب) الشعب والإقليم والسلطة السياسية. الغلط: أي عدد آخر ناقص أو زائد." },
+        { type:'mcq', q:"الركن المعنوي للتجمع البشري هو:", opts:["التجمع الغريزي","الوعي بهدف التجمع (المصلحة العليا)","احتكار الإكراه","الأرض"], ans:1, why:"الصح (ب). الغلط: (أ) مادي التجمع، (ج) مادي السلطة، (د) مادي الإقليم." },
+        { type:'mcq', q:"عبارتا «الوطن» و«دار السلام» تعبران عن:", opts:["مادي الإقليم","معنوي الإقليم","السلطة","الشخصية الاعتبارية"], ans:1, why:"الصح (ب) ارتباط الشعب بأرضه. الغلط: المادي مجرد المساحة الجغرافية." },
+        { type:'mcq', q:"مفهوما «نحن» و«هم» يرتبطان بـ:", opts:["التجمع البشري","الإقليم (ركنه المعنوي)","الحكومة","الاقتصاد"], ans:1, why:"الصح (ب). الغلط: لم يرد ارتباطهما بالبقية." },
+        { type:'mcq', q:"الركن المادي للسلطة السياسية هو:", opts:["الشرعية","تصور العدالة","احتكار أدوات الإكراه","الدستور"], ans:2, why:"الصح (ج). الغلط: (أ، ب) معنويان، (د) خاصية كيفية." },
+        { type:'mcq', q:"من الخصائص الكيفية (القيمية) للدولة:", opts:["الشعب والإقليم","الدستورية والتجانس والسيادة","الديمقراطية","الملكية العامة"], ans:1, why:"الصح (ب). الغلط: (أ) عناصر لا خصائص." },
+        { type:'mcq', q:"صاحب السلطة الأصيل في الدولة هو:", opts:["الرئيس","الحكومة","البرلمان","الدولة"], ans:3, why:"الصح (د) كشخص اعتباري. الغلط: الباقي قائمون على السلطة لا أصحابها." },
+        { type:'mcq', q:"من آثار الشخصية الاعتبارية للدولة:", opts:["البقاء والتملك وذمة مالية مستقلة","أموال الدولة للحاكم","التدخل في الدول","إلغاء المعاهدات بتغير الحكومة"], ans:0, why:"الصح (أ). الغلط: (ب) تنفي استقلال الذمة، (ج، د) تخالف الالتزام والاستمرار." },
+        { type:'mcq', q:"بقاء الحقوق والالتزامات رغم تغير العناصر يسمى مبدأ:", opts:["السيادة","الاستمرار","فصل السلطات","الإكراه"], ans:1, why:"الصح (ب). الغلط: الباقي مفاهيم مختلفة." },
+        { type:'mcq', q:"العامل الرئيسي لتحقيق التجانس القومي:", opts:["تنوع اللغات","رغبة السكان في الحياة المشتركة","الديكتاتورية","صراع الطوائف"], ans:1, why:"الصح (ب). الغلط: الباقي لا يحقق تجانساً." },
+        { type:'mcq', q:"دول متجانسة بوحدة اللغة والأصل والدين:", opts:["سويسرا وأمريكا","الهند والعراق","مصر وسوريا وتونس","لبنان ويوغسلافيا"], ans:2, why:"الصح (ج). الغلط: (أ) مصالح، (ب، د) متنوعة عرقياً." },
+        { type:'mcq', q:"دولة تتكون من أربعة أجناس بينها متحدثو الرومانشي:", opts:["فرنسا","سويسرا","أمريكا","اليابان"], ans:1, why:"الصح (ب) سويسرا. الغلط: الباقي لا يضم الفئة الرومانشية." },
+        { type:'mcq', q:"يتجانس سكان الولايات المتحدة بفضل:", opts:["وحدة العرق","القبول العام ووحدة المصالح","حكم إمبراطوري","غياب الحريات"], ans:1, why:"الصح (ب). الغلط: أعراقها متعددة وحرياتها مكفولة." },
+        { type:'mcq', q:"تفكك الاتحاد السوفيتي في 1991 إلى:", opts:["10 دول","12 دولة","15 دولة","20 دولة"], ans:2, why:"الصح (ج) 15 دولة. الغلط: الأرقام الأخرى خاطئة." },
+        { type:'mcq', q:"من جمهوريات آسيا الوسطى الإسلامية:", opts:["لاتفيا","أرمينيا","أوكرانيا","أوزبكستان وكازاخستان"], ans:3, why:"الصح (د). الغلط: لاتفيا بلطيق، أرمينيا قوقاز، أوكرانيا سلافية." },
+        { type:'mcq', q:"شهدت لبنان حرباً أهلية خلال الفترة:", opts:["1975 – 1990","1980 – 1995","1990 – 2005","1967 – 1973"], ans:0, why:"الصح (أ). الغلط: بقية التواريخ خاطئة." },
+        { type:'mcq', q:"مذبحة رواندا عام 1994 وقعت بين:", opts:["العرب والأمازيغ","الهوتو والتوتسي","الصرب والكروات","الهندوس والمسلمين"], ans:1, why:"الصح (ب). الغلط: الباقي صراعات في دول أخرى." },
+        { type:'mcq', q:"صاغ مفهوم السيادة المفكر الفرنسي:", opts:["هوبز","روسو","جان بودان","مونتسكيو"], ans:2, why:"الصح (ج). الغلط: هوبز وروسو عقد اجتماعي، ومونتسكيو فصل سلطات." },
+        { type:'mcq', q:"صدر كتاب «الكتب الستة عن الدولة» في القرن:", opts:["14","15","16","18"], ans:2, why:"الصح (ج) القرن السادس عشر. الغلط: الباقي خطأ." },
+        { type:'mcq', q:"السيادة تعني:", opts:["الخضوع لسلطة عليا","الانفراد بالقرار ورفض الخضوع إلا بإرادتها","التنازل للأجانب","الاندماج الملزم"], ans:1, why:"الصح (ب). الغلط: الباقي ينفي السيادة." },
+        { type:'mcq', q:"يُعد الإقليم بالنسبة للسيادة:", opts:["عائقاً","وعي الشعب","وعاءها","ذمة الحاكم"], ans:2, why:"الصح (ج) نطاق ممارسة السيادة. الغلط: الباقي غير صحيح." },
+        { type:'mcq', q:"الوصف الصحيح للبيئة الدولية هو:", opts:["مجتمع دولي منظم","حكومة عالمية","الجماعة الدولية","اتحاد فيدرالي"], ans:2, why:"الصح (ج) لغياب سلطة عليا فوق الدول. الغلط: الباقي يفترض سلطة عليا." },
+        { type:'mcq', q:"من الجمهوريات السلافية للاتحاد السوفيتي السابق:", opts:["روسيا وأوكرانيا وبيلاروسيا","دول البلطيق","دول القوقاز","مولدوفا وكازاخستان"], ans:0, why:"الصح (أ). الغلط: الباقي مجموعات أخرى." },
+        { type:'mcq', q:"جمهوريات البلطيق الثلاث هي:", opts:["كازاخستان وأخواتها","إستونيا ولاتفيا وليتوانيا","صربيا وكرواتيا","أرمينيا وجورجيا"], ans:1, why:"الصح (ب). الغلط: الباقي آسيا الوسطى أو يوغسلافيا أو القوقاز." },
+        { type:'mcq', q:"انفصلت إريتريا عن إثيوبيا عام:", opts:["1983","1991","1993","1994"], ans:2, why:"الصح (ج) 1993. الغلط: 1991 تفكك السوفيتي، 1994 رواندا." },
+        { type:'tf', q:"تتكون الدولة من عنصرين فقط هما الشعب والإقليم.", ans:false, why:"خطأ: ثلاثة عناصر ومعها السلطة السياسية." },
+        { type:'tf', q:"التجمع الغريزي هو الركن المادي للشعب.", ans:true, why:"صح: فالإنسان اجتماعي بطبعه." },
+        { type:'tf', q:"لا فرق بين الركن المادي والمعنوي للإقليم.", ans:false, why:"خطأ: المادي مساحة أرض، والمعنوي الشعور بالوطن." },
+        { type:'tf', q:"الركن المادي للسلطة هو احتكار أدوات الإكراه.", ans:true, why:"صح: وهو عنصر القوة." },
+        { type:'tf', q:"الركن المعنوي للسلطة هو تصورها شرعية وخيرة.", ans:true, why:"صح: لتحقيق الأمن والاستقرار." },
+        { type:'tf', q:"الدستورية تعني أن الحاكم فوق الدستور.", ans:false, why:"خطأ: الجميع سواسية أمام القانون." },
+        { type:'tf', q:"الدولة جهاز عضوي والحكومة شخص اعتباري.", ans:false, why:"خطأ: العكس تماماً." },
+        { type:'tf', q:"للدولة حق التقاضي وذمة مالية مستقلة.", ans:true, why:"صح: نتيجة شخصيتها الاعتبارية." },
+        { type:'tf', q:"تغير الحكومة يسقط ديون الدولة.", ans:false, why:"خطأ: لمبدأ الاستمرار." },
+        { type:'tf', q:"التجانس القومي يحقق الوحدة والاستقرار.", ans:true, why:"صح: نص المحاضرة." },
+        { type:'tf', q:"رغبة الحياة المشتركة هي العامل الرئيسي للتجانس.", ans:true, why:"صح: قد تنشأ عن وحدة الأصل أو المصالح." },
+        { type:'tf', q:"الأمريكيون من أصل ولغة ودين واحد.", ans:false, why:"خطأ: أجناس شتى يجمعها القبول العام." },
+        { type:'tf', q:"يتكون سكان سويسرا من أربعة أجناس.", ans:true, why:"صح: ألمان وفرنسيون وإيطاليون ورومانشي." },
+        { type:'tf', q:"الدولة المتجانسة هي دولة الأمة الواحدة.", ans:true, why:"صح: الدولة القومية." },
+        { type:'tf', q:"المجتمعات متنوعة العرقيات مستقرة دائماً.", ans:false, why:"خطأ: عرضة للحروب الأهلية والتفكك." },
+        { type:'tf', q:"تفكك الاتحاد السوفيتي في 25 ديسمبر 1991.", ans:true, why:"صح: إلى 15 دولة." },
+        { type:'tf', q:"دول البلطيق من جمهوريات القوقاز.", ans:false, why:"خطأ: البلطيق مجموعة مستقلة." },
+        { type:'tf', q:"من دول يوغسلافيا السابقة صربيا وكرواتيا.", ans:true, why:"صح: بالإضافة للبوسنة وغيرها." },
+        { type:'tf', q:"يضم السودان مشكلتي الجنوب ودارفور.", ans:true, why:"صح: مثال المحاضرة." },
+        { type:'tf', q:"لم تُعرف السيادة قبل القرن العشرين.", ans:false, why:"خطأ: قديمة وصاغها بودان في القرن 16." },
+        { type:'tf', q:"السيادة تعني الانفراد بالقرار داخل الإقليم.", ans:true, why:"صح: تعريفها الأساسي." },
+        { type:'tf', q:"الإقليم لا علاقة له بمفهوم السيادة.", ans:false, why:"خطأ: الإقليم هو وعاء السيادة." },
+        { type:'tf', q:"توجد سلطة عليا فوق الدول ذات السيادة.", ans:false, why:"خطأ: لا توجد سلطة عليا فوقها." },
+        { type:'tf', q:"الوصف الأدق دولياً هو «المجتمع الدولي».", ans:false, why:"خطأ: الأدق هو «الجماعة الدولية»." },
+        { type:'tf', q:"يُعد العراق مجتمعاً متجانساً تماماً.", ans:false, why:"خطأ: منقسم عرقياً ومذهبياً." }
+      ],
+      8: [
+        { type:'mcq', q:"ظاهرة الفيدرالية توفق بين اتجاهين هما:", opts:["المركزية الإدارية والقضائية","الذاتية والاتحاد","استعمار واندماج","سيادة وانفصال"], ans:1, why:"الصح (ب). الغلط: الباقي لا يعبر عن الاتجاهين المتناقضين." },
+        { type:'mcq', q:"مراحل نشأة الولايات المتحدة بالترتيب:", opts:["استقلال ثم استعمار","استعمار ثم كونفيدرالية ثم استقلال","استعمار ثم استقلال ثم كونفيدرالية ثم فيدرالية","استقلال ثم كونفيدرالية"], ans:2, why:"الصح (ج). الغلط: الباقي يخل بالترتيب التاريخي." },
+        { type:'mcq', q:"تؤدي ظاهرة الفيدرالية إلى مركبين دوليين هما:", opts:["بسيطة ومركبة","اتحاد كونفيدرالي ودولة فيدرالية","تعاهدي وإدارة محلية","برلماني ورئاسي"], ans:1, why:"الصح (ب). الغلط: الباقي ليس المركبين المقصودين." },
+        { type:'mcq', q:"صاحب قانوني الذاتية والتراكب:", opts:["جورج سل الفرنسي","جورج سل الأمريكي","مونتسكيو","جون لوك"], ans:0, why:"الصح (أ). الغلط: جنسيته فرنسية، والباقي لهما مبادئ أخرى." },
+        { type:'mcq', q:"يعبر قانون الذاتية عن:", opts:["اتجاه الدولة للاتحاد","حرص الدولة على استقلالها","التنازل عن شخصيتها","تفويض المحافظين"], ans:1, why:"الصح (ب). الغلط: (أ) قانون التراكب، (ج) أثر الفيدرالية، (د) لامركزية إدارية." },
+        { type:'mcq', q:"إذا غلب قانون الذاتية على التراكب ينشأ:", opts:["دولة فيدرالية","دولة بسيطة","اتحاد كونفيدرالي","نظام برلماني"], ans:2, why:"الصح (ج). الغلط: الفيدرالية من غلبة التراكب." },
+        { type:'mcq', q:"يُسمى الاتحاد الكونفيدرالي أيضاً بـ:", opts:["الدستوري","الاستقلالي أو التعاهدي","الإدارة المحلية","الحكم المحلي"], ans:1, why:"الصح (ب). الغلط: (أ) الفيدرالية، (ج) اللامركزية الإدارية." },
+        { type:'mcq', q:"ينشأ الاتحاد الكونفيدرالي بمقتضى:", opts:["دستور","قرار إداري","معاهدة","استفتاء ولاية"], ans:2, why:"الصح (ج). الغلط: الدستور للفيدرالية." },
+        { type:'mcq', q:"الدول الداخلة في الكونفيدرالية:", opts:["تفقد شخصيتها","تحتفظ بشخصيتها وسيادتها","يراقبها محافظون","تلغي دساتيرها"], ans:1, why:"الصح (ب) باستثناء ما تنازلت عنه للهيئة المشتركة." },
+        { type:'mcq', q:"الهيئة المشتركة في الكونفيدرالية تضم:", opts:["ممثلين عن الدول الأعضاء","محافظين","قضاة فيدراليين","برلمان شعب واحد"], ans:0, why:"الصح (أ). الغلط: الباقي مؤسسات دولة واحدة." },
+        { type:'mcq', q:"تتولى الهيئة الكونفيدرالية غالباً:", opts:["المرور","الدفاع المشترك","تعيين المحافظين","مكافحة التصحر"], ans:1, why:"الصح (ب). الغلط: الباقي شؤون داخلية." },
+        { type:'mcq', q:"مثال الاتحاد الكونفيدرالي في المحاضرة:", opts:["اتحاد الجمهوريات العربية 1971","مصر الحديثة","كوبا","المملكة المتحدة"], ans:0, why:"الصح (أ) بين مصر وسوريا وليبيا." },
+        { type:'mcq', q:"تعبر الدولة الفيدرالية عن غلبة قانون:", opts:["الذاتية","التراكب","التفويض","العرف"], ans:1, why:"الصح (ب). الغلط: الذاتية للكونفيدرالية." },
+        { type:'mcq', q:"تنشأ الدولة الفيدرالية بمقتضى:", opts:["معاهدة","دستور","مرسوم","اتفاقية تجارية"], ans:1, why:"الصح (ب). الغلط: المعاهدة للكونفيدرالية." },
+        { type:'mcq', q:"أثر قيام الدولة الفيدرالية:", opts:["نشوء شخص دولي جديد واختفاء شخصيات الأعضاء","بقاء كل ولاية دولة","إلغاء المحاكم","مركز سلطة واحد"], ans:0, why:"الصح (أ). الغلط: الولايات ليست دولاً، ومراكز السلطة متعددة." },
+        { type:'mcq', q:"من عناصر المستوى الاتحادي الفيدرالي:", opts:["دستور ولاية","حكومة ودستور وقضاء وشرطة فيدرالية","محافظون معينون","لا قضاء اتحادي"], ans:1, why:"الصح (ب). الغلط: (أ) محلي، (ج) لامركزية إدارية." },
+        { type:'mcq', q:"دستور الولاية في الدولة الفيدرالية يسري:", opts:["على كل الولايات","داخلها فقط ولا يخالف الاتحادي","يعلو الاتحادي","بمعاهدة"], ans:1, why:"الصح (ب). الغلط: يخالف سمو الدستور الاتحادي." },
+        { type:'mcq', q:"اللامركزية الإدارية تستجيب لاعتبارات:", opts:["عسكرية","جغرافية وإنسانية","دولية","حزبية"], ans:1, why:"الصح (ب) اتساع الإقليم وكوارث المناطق." },
+        { type:'mcq', q:"تُطبق اللامركزية الإدارية في:", opts:["الدول المركبة","الكونفيدرالية","الدول البسيطة كمصر","دول بلا مركز"], ans:2, why:"الصح (ج). الغلط: تفترض دولة بسيطة بمركز واحد." },
+        { type:'mcq', q:"اختصاصات المحافظ في اللامركزية الإدارية:", opts:["أصيلة","مفوضة من المركز","مستقلة","من معاهدة"], ans:1, why:"الصح (ب). الغلط: الأصيلة لحكومات الولايات الفيدرالية." },
+        { type:'mcq', q:"تُسمى الفيدرالية أيضاً:", opts:["الإدارة المحلية","الحكم المحلي أو اللامركزية السياسية","تفويض مؤقت","وصاية"], ans:1, why:"الصح (ب). الغلط: الإدارة المحلية للامركزية الإدارية." },
+        { type:'mcq', q:"قولنا «الحكومة الماركسية في كوبا» يدل على:", opts:["الوزارة","الطبيعة الأيديولوجية","الإدارة المحلية","المحكمة"], ans:1, why:"الصح (ب). الغلط: الوصف هنا فكري أيديولوجي." },
+        { type:'mcq', q:"تعني «الحكومة» في النظم البرلمانية:", opts:["الوزارة","الولاية","المعاهدة","التميز السياسي"], ans:0, why:"الصح (أ). الغلط: الباقي ليس معنى للحكومة." },
+        { type:'mcq', q:"يُقصد بـ«الضبط السياسي»:", opts:["حالة المجتمع الهادئ المستقر","تفويض المحافظين","نشوء الدولة","إلغاء السلطة"], ans:0, why:"الصح (أ). الغلط: الباقي لا يعبر عنه." },
+        { type:'mcq', q:"يستهدف الضبط السياسي تحقيق:", opts:["السلام الداخلي والأمن الخارجي","تعدد الشخصيات","إلغاء التميز","إضعاف الإكراه"], ans:0, why:"الصح (أ). الغلط: (ج، د) تهدم ركنيه." },
+        { type:'tf', q:"الفيدرالية توفق بين الذاتية والاتحاد.", ans:true, why:"صح: جوهر الظاهرة." },
+        { type:'tf', q:"بدأت نشأة أمريكا بالاتحاد الكونفيدرالي.", ans:false, why:"خطأ: بدأت بالاستعمار ثم الاستقلال." },
+        { type:'tf', q:"قانون التراكب يعني الحرص على الاستقلال.", ans:false, why:"خطأ: هذا قانون الذاتية." },
+        { type:'tf', q:"غلبة التراكب تنتج اتحاداً كونفيدرالياً.", ans:false, why:"خطأ: تنتج دولة فيدرالية." },
+        { type:'tf', q:"الكونفيدرالية تنشأ بمعاهدة بين دول مستقلة.", ans:true, why:"صح: وتُسمى الاتحاد التعاهدي." },
+        { type:'tf', q:"الكونفيدرالية تنشئ شخصاً دولياً يحل محل الدول.", ans:false, why:"خطأ: تبقى الدول محتفظة بشخصيتها." },
+        { type:'tf', q:"تدير الهيئة الكونفيدرالية غالباً الدفاع المشترك.", ans:true, why:"صح: نص المحاضرة." },
+        { type:'tf', q:"اتحاد الجمهوريات العربية 1971 مثال دولة فيدرالية.", ans:false, why:"خطأ: مثال اتحاد كونفيدرالي." },
+        { type:'tf', q:"تنشأ الدولة الفيدرالية بدستور.", ans:true, why:"صح: وهو الدستور الاتحادي." },
+        { type:'tf', q:"تختفي دولياً شخصيات الدول الأعضاء في الفيدرالية.", ans:true, why:"صح: لتظهر دولة اتحادية واحدة." },
+        { type:'tf', q:"تختص المحاكم الفيدرالية بولاية واحدة فقط.", ans:false, why:"خطأ: تسري أحكامها على كل الولايات." },
+        { type:'tf', q:"تعمل الشرطة الفيدرالية في جميع الولايات.", ans:true, why:"صح: نص المحاضرة." },
+        { type:'tf', q:"يجوز لدستور الولاية مخالفة الدستور الاتحادي.", ans:false, why:"خطأ: يجب ألا يتعارض معه." },
+        { type:'tf', q:"يسري قضاء الولاية وأمنها داخل حدودها فقط.", ans:true, why:"صح: نطاق السلطة المحلية." },
+        { type:'tf', q:"تُطبق اللامركزية الإدارية في الدول الفيدرالية.", ans:false, why:"خطأ: في الدول البسيطة حسب المقارنة." },
+        { type:'tf', q:"تتعدد مراكز السلطة في اللامركزية الإدارية.", ans:false, why:"خطأ: يوجد مركز واحد فقط." },
+        { type:'tf', q:"يستمد المحافظ اختصاصاته من الدستور الاتحادي.", ans:false, why:"خطأ: مفوضة من الحكومة المركزية." },
+        { type:'tf', q:"تُعرف اللامركزية الإدارية بنظام الإدارة المحلية.", ans:true, why:"صح: نص المحاضرة." },
+        { type:'tf', q:"حكومات الولايات الفيدرالية حكومات منتخبة.", ans:true, why:"صح: واختصاصاتها أصيلة." },
+        { type:'tf', q:"من معاني الحكومة الجهاز الممارس للسلطة لحساب الدولة.", ans:true, why:"صح: المعنى الأول." },
+        { type:'tf', q:"تعني الحكومة المؤسسة التنفيذية فقط دائماً.", ans:false, why:"خطأ: قد تعني التشريعية والتنفيذية معاً." },
+        { type:'tf', q:"الضبط السياسي ظاهرة مؤقتة.", ans:false, why:"خطأ: ثابتة خالدة في كل المجتمعات." },
+        { type:'tf', q:"يستند الضبط السياسي إلى التميز والسلطة السياسية.", ans:true, why:"صح: محصلة الظاهرتين." },
+        { type:'tf', q:"التميز السياسي هو انقسام المجتمع لحاكمين ومحكومين.", ans:true, why:"صح: تعريفه." },
+        { type:'tf', q:"السلطة هي احتكار المحكومين لأدوات الإكراه.", ans:false, why:"خطأ: احتكار الحاكمين لها." }
+      ],
+      9: [
+        { type:'mcq', q:"تتمثل الوظيفة السياسية للدولة في:", opts:["إقناع طوعي فقط","بث قواعد عامة مجردة مع إكراه عند الاقتضاء","أحكام فردية","إدارة القتال"], ans:1, why:"الصح (ب). الغلط: (أ) تنفي الإكراه، (ج) قضائية، (د) عسكرية." },
+        { type:'mcq', q:"ما يميز القرار السياسي عن الإداري:", opts:["يصدر عن القضاء","عام مجرد والإداري يخاطب أشخاصاً بذواتهم","رقابة إدارية","اقتصادي فقط"], ans:1, why:"الصح (ب). الغلط: الباقي ليس معيار التمييز." },
+        { type:'mcq', q:"لا تُعد الوظيفة القضائية وظيفة سياسية لأنها:", opts:["بلا قواعد","تصنع اللوائح","تفصل بين أشخاص بذواتهم ولا تصنع القواعد","تحمي الحدود"], ans:2, why:"الصح (ج). الغلط: القضاء يطبق القانون فقط." },
+        { type:'mcq', q:"العلاقة بين السياسي والعسكري في الحرب:", opts:["العسكري يقرر","السياسي يقرر والعسكري يدير","القضاء يقرر","لا فصل"], ans:1, why:"الصح (ب) احتراماً للاحتراف العسكري." },
+        { type:'mcq', q:"تؤدي سيطرة العسكريين على الحكم في الأغلب إلى:", opts:["تعددية","حكومة ديكتاتورية استبدادية","برلمانية","إلغاء الدستور"], ans:1, why:"الصح (ب). الغلط: الباقي ليس نتيجتها." },
+        { type:'mcq', q:"الهدف السياسي للمؤسسة هو تحقيق:", opts:["مصالح الأعضاء","الأهداف العليا كما تصورها الأيديولوجية","قرارات الموظفين","إخضاع القوانين للوائح"], ans:1, why:"الصح (ب). الغلط: (أ) هدف جماعات الضغط." },
+        { type:'mcq', q:"النظام السياسي هو:", opts:["النقابات","المؤسسات الرسمية الدستورية منظوراً إليها بالأيديولوجية","الأمن والجيش","قوانين البلديات"], ans:1, why:"الصح (ب). الغلط: الباقي ليس المؤسسات السياسية الرسمية." },
+        { type:'mcq', q:"دور الأيديولوجية في النظام السياسي:", opts:["تحدد المبادئ والقيم والأهداف وطبيعة النظام","مواعيد الانتخابات","تحل محل الدستور","الاقتصاد فقط"], ans:0, why:"الصح (أ). الغلط: الباقي يضيق دورها." },
+        { type:'mcq', q:"رواد الفكر الليبرالي المقررون:", opts:["مونتسكيو ولوك وميل","ماركس وإنجلز","أرسطو وأفلاطون","هوبز وروسو"], ans:0, why:"الصح (أ). الغلط: (ب) ماركسيون، (ج) إغريق." },
+        { type:'mcq', q:"من مقومات الفكر التعددي الليبرالي:", opts:["حظر الأحزاب","حرية الرأي والعقيدة والإعلام والتنظيم","حزب واحد","إنكار سيادة القانون"], ans:1, why:"الصح (ب). الغلط: الباقي شمولي." },
+        { type:'mcq', q:"المبدأ المستمد من فكر جون لوك:", opts:["سيادة الأمة","فصل السلطات","الشرعية","حكومة الجمعية"], ans:0, why:"الصح (أ). الغلط: (ب، ج) لمونتسكيو." },
+        { type:'mcq', q:"مصدر مبدأ الشرعية ومبدأ فصل السلطات:", opts:["لوك","مونتسكيو","ميل","العرف الإنجليزي"], ans:1, why:"الصح (ب). الغلط: لوك صاحب سيادة الأمة." },
+        { type:'mcq', q:"يعني مبدأ الشرعية:", opts:["نظام قانوني مسبق يلتزم به الحكام والمحكومون","استثناء الكبار","إرادة التنفيذية","تعديل الدستور إدارياً"], ans:0, why:"الصح (أ). الغلط: الباقي يهدم المساواة." },
+        { type:'mcq', q:"يُشبه الدستور بأنه بمثابة:", opts:["عقد تجاري","بطاقة الهوية للدولة","لائحة البرلمان","اتفاقية"], ans:1, why:"الصح (ب). الغلط: الباقي أضيق." },
+        { type:'mcq', q:"مما لا يحدده الدستور:", opts:["شكل الدولة","تداول السلطة","الحقوق والواجبات","مرتبات موظفي الشركات الخاصة"], ans:3, why:"الصح (د). الغلط: الثلاثة الأولى من صميم الدستور." },
+        { type:'mcq', q:"تضع الدستور عادة:", opts:["جمعية تأسيسية","المحكمة الدستورية","الأركان","لجان الوزارات"], ans:0, why:"الصح (أ) غالباً منتخبة." },
+        { type:'mcq', q:"الترتيب الصحيح لتدرج التشريعات:", opts:["قوانين ثم دستور","لوائح ثم قوانين","دستور ثم قوانين ثم لوائح","دستور ثم لوائح ثم قوانين"], ans:2, why:"الصح (ج). الغلط: الباقي يخل بسمو الدستور." },
+        { type:'mcq', q:"اللوائح التنفيذية:", opts:["تخالف القوانين","لا تخالف القوانين ولا الدستور","تساوي الدستور","تصدر عن البرلمان"], ans:1, why:"الصح (ب). الغلط: هي أدنى مرتبة." },
+        { type:'mcq', q:"مثال الدستور العرفي غير المدون:", opts:["الأمريكي","الإنجليزي","الفرنسي","السويسري"], ans:1, why:"الصح (ب). الغلط: الباقي مكتوبة." },
+        { type:'mcq', q:"الفرق بين الدساتير المرنة والجامدة:", opts:["المرنة لا تعدل","المرنة تعدلها التشريعية عادياً والجامدة بجمعية تأسيسية","المرنة عرفية حتماً","المرنة يضعها القضاء"], ans:1, why:"الصح (ب) المعيار هو التعديل." },
+        { type:'mcq', q:"السيادة عند جون لوك هي:", opts:["للملك","للبرلمان","للأمة","للتنفيذية"], ans:2, why:"الصح (ج). الغلط: الباقي ينوب عنها ولا يملكها." },
+        { type:'mcq', q:"من خصائص النظم النيابية:", opts:["عضوية أبدية","برلمانات منتخبة لمدة محددة","أمر الناخبين ملزم","حق الإقالة"], ans:1, why:"الصح (ب). الغلط: الباقي يخالف الوكالة التمثيلية." },
+        { type:'mcq', q:"من آثار الوكالة التمثيلية:", opts:["العضو يمثل الأمة ولا يُقال من ناخبيه","يقدم كشف حساب أسبوعي","يمثل دائرته فقط","يعزل بأغلبية بسيطة"], ans:0, why:"الصح (أ)." },
+        { type:'mcq', q:"من القوانين التي بنى عليها مونتسكيو فكرته:", opts:["الاستبداد يزول وحده","لا يوقف القوة إلا القوة","السلطة ضعيفة","القضاء مصدر التشريع"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"النظام السويسري نموذج لنظام:", opts:["الرئاسي","البرلماني","حكومة الجمعية","شبه الرئاسي"], ans:2, why:"الصح (ج) تبعية التنفيذية للتشريعية." },
+        { type:'tf', q:"تتحدد طبيعة المؤسسة بطبيعة وظائفها وأهدافها.", ans:true, why:"صح: نص المحاضرة." },
+        { type:'tf', q:"تقوم الوظيفة السياسية على الإقناع فقط.", ans:false, why:"خطأ: وتستخدم الإكراه المادي عند الاقتضاء." },
+        { type:'tf', q:"القوانين تخاطب الكافة بأوصافهم لا بذواتهم.", ans:true, why:"صح: لأنها عامة مجردة." },
+        { type:'tf', q:"الوظيفة التنفيذية تعني صنع القوانين.", ans:false, why:"خطأ: صنع اللوائح لتنفيذ القوانين." },
+        { type:'tf', q:"القرار الإداري قرار عام مجرد.", ans:false, why:"خطأ: يخاطب أشخاصاً محددين بذواتهم." },
+        { type:'tf', q:"تُعد الوظيفة القضائية وظيفة سياسية.", ans:false, why:"خطأ: حَكَم ولا تصنع القواعد." },
+        { type:'tf', q:"قرار الحرب للساسة وإدارتها للعسكريين.", ans:true, why:"صح: قاعدة الاحتراف العسكري." },
+        { type:'tf', q:"حكم العسكريين ديكتاتوري في الأغلب الأعم.", ans:true, why:"صح: نص المحاضرة." },
+        { type:'tf', q:"النظام السياسي هو المؤسسات الرسمية من خلال الأيديولوجية.", ans:true, why:"صح: التعريف الدقيق." },
+        { type:'tf', q:"ينظم الدستور المؤسستين التشريعية والتنفيذية ومدة العضوية.", ans:true, why:"صح." },
+        { type:'tf', q:"تحدد الأيديولوجية طبيعة النظام السياسي.", ans:true, why:"صح: ليبرالي أو ماركسي أو إسلامي." },
+        { type:'tf', q:"الفكر الليبرالي يلغي التعددية.", ans:false, why:"خطأ: أساسه التعددية." },
+        { type:'tf', q:"ينسب مبدأ الشرعية وفصل السلطات إلى جون لوك.", ans:false, why:"خطأ: لمونتسكيو الفرنسي." },
+        { type:'tf', q:"مبدأ الشرعية يلزم المحكومين دون الحكام.", ans:false, why:"خطأ: يلزم الجميع على قدم المساواة." },
+        { type:'tf', q:"يحدد الدستور شكل الدولة ونظام الحكم.", ans:true, why:"صح." },
+        { type:'tf', q:"تضع الدستور جمعية تأسيسية غالباً منتخبة.", ans:true, why:"صح." },
+        { type:'tf', q:"الدستور هو أدنى التشريعات مرتبة.", ans:false, why:"خطأ: أعلاها (أبو القوانين)." },
+        { type:'tf', q:"يجوز للوائح التنفيذية مخالفة القوانين.", ans:false, why:"خطأ: أدنى مرتبة ولا يجوز مخالفتها." },
+        { type:'tf', q:"الدستور الإنجليزي عرفي والأمريكي مكتوب.", ans:true, why:"صح." },
+        { type:'tf', q:"الدساتير الجامدة تُعدل بالطرق العادية.", ans:false, why:"خطأ: هذه المرنة." },
+        { type:'tf', q:"الأمة كيان اعتباري يمارس سيادتها جهاز نيابة عنها.", ans:true, why:"صح." },
+        { type:'tf', q:"يملك الناخبون إقالة النائب متى شاءوا.", ans:false, why:"خطأ: قبل انتهاء مدته لا يملكون ذلك." },
+        { type:'tf', q:"السلطة قوة ولا يوقف القوة إلا القوة.", ans:true, why:"صح: من قوانين مونتسكيو." },
+        { type:'tf', q:"تجميع الوظائف في يد واحدة يمنع الاستبداد.", ans:false, why:"خطأ: يؤدي للاستبداد الحتمي." },
+        { type:'tf', q:"تقوم النظم الرئاسية على التعاون.", ans:false, why:"خطأ: على الاستقلال، والتعاون للبرلمانية." }
+      ],
+      10: [
+        { type:'mcq', q:"مبادئ النظم الليبرالية الثلاثة:", opts:["مركزية ورقابة","الشرعية وسيادة الأمة وفصل السلطات","وحدة السلطة","تمثيل طائفي"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"نشأ مجلس اللوردات إثر صراع الملك مع:", opts:["البرجوازية","الحكومة","البارونات","الشعب"], ans:2, why:"الصح (ج). الغلط: البرجوازية أصل العموم." },
+        { type:'mcq', q:"نشأ مجلس العموم إثر صراع الملك مع:", opts:["البارونات","البرجوازية","اللوردات","الأقاليم"], ans:1, why:"الصح (ب). الغلط: البارونات أصل اللوردات." },
+        { type:'mcq', q:"مجلس اللوردات في أصله مجلس:", opts:["منتخب بالكامل","يمثل الولايات","أرستقراطي بالوراثة والتعيين","استشاري"], ans:2, why:"الصح (ج) وبدأ مؤخراً انتخاب جانب منه." },
+        { type:'mcq', q:"وظيفة البرلمان الإنجليزي بمجلسيه:", opts:["التنفيذية","التشريعية","تعيين الوزراء","المراسيم"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"التنفيذية في إنجلترا مركبة من:", opts:["الملك ورئيس العموم","رئيس الوزراء واللوردات","الملك والوزارة","رئيس جمهورية ووزارة"], ans:2, why:"الصح (ج)." },
+        { type:'mcq', q:"لا يُسأل الملك تاريخياً لأنه في العصور الوسطى:", opts:["وكيل الأمة","يعبر عن إرادة الرب فلا يخطئ","رئيس الأغلبية","مسؤول أمام اللوردات"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"لكي يتخذ الملك إجراءً تنفيذياً يلزمه:", opts:["ثلثا اللوردات","توقيع وزير يتحمل المسؤولية","استفتاء","حكم قضائي"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"المهيمن فعلياً على الوظيفة التنفيذية في إنجلترا:", opts:["الهيئة الملكية","الوزارة","مجلس العموم","اللجان"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"مسؤولية الوزارة في النظام الإنجليزي:", opts:["أمام الملك","جنائية فقط","تضامنية وفردية أمام البرلمان","أمام الناخبين مباشرة"], ans:2, why:"الصح (ج)." },
+        { type:'mcq', q:"الوزير غير العضو في البرلمان الإنجليزي:", opts:["يحضر ويصوت","يحضر ويناقش دون تصويت","يصوت دون مناقشة","يرأس الجلسة"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"يحق للوزارة اقتراح القوانين لأنها:", opts:["صاحبة السيادة","أدرى بواقع المجتمع","تمثل الولايات","لا تُساءل"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"من اختصاصات البرلمان الإنجليزي التنفيذية:", opts:["توقيع المراسيم","تعيين الوزراء","التصديق على المعاهدات والحرب والميزانية","حل الوزارة بلا ثقة"], ans:2, why:"الصح (ج)." },
+        { type:'mcq', q:"تتطلب شرعية الوزارة الإنجليزية أغلبية:", opts:["ثلثي اللوردات","مطلقة (50% + 1)","الملك ورئيس العموم","الحاضرين"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"الحل الرئاسي للبرلمان الإنجليزي يكون:", opts:["بطلب الوزارة","من الملك تلقائياً عند استحالة التعاون","بقرار العموم","بطلب الناخبين"], ans:1, why:"الصح (ب). الغلط: (أ) هو الحل الوزاري." },
+        { type:'mcq', q:"يمثل مجلس الشيوخ الأمريكي:", opts:["وحدة الشعب","الولايات","النبلاء","الحكومة"], ans:1, why:"الصح (ب). الغلط: وحدة الشعب يمثلها النواب." },
+        { type:'mcq', q:"يمثل مجلس النواب الأمريكي:", opts:["الولايات","وحدة الشعب الأمريكي","الحكام","الدبلوماسيين"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"التنفيذية في النظام الرئاسي الأمريكي تتمثل في:", opts:["رئيس ووزارة","الرئيس وحده","رئيس وزراء ونواب","الشيوخ والرئيس"], ans:1, why:"الصح (ب) لا وزارة مستقلة." },
+        { type:'mcq', q:"يُسأل الرئيس الأمريكي جنائياً أمام الكونجرس عند:", opts:["خلاف اقتصادي","جريمة مخلة بالشرف أو خيانة عظمى","رفض الميزانية","إقالة مساعد"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"الأصل في العلاقة بين الكونجرس والرئيس:", opts:["تداخل","استقلال","تبعية","إسقاط الحكومة"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"الاعتراض التوقيفي للرئيس الأمريكي يعني:", opts:["إلغاء نهائياً","إعادة القانون لمناقشته وإقراره بأغلبية أكبر","ينفذ رغماً","يحال للمحكمة"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"من اختصاصات الكونجرس (حسب المحاضرة):", opts:["اقتراح باسم الرئيس","إقالة المساعدين","تعيين قضاة المحكمة العليا والدبلوماسيين","حل التنفيذية"], ans:2, why:"الصح (ج)." },
+        { type:'mcq', q:"نموذج شبه الرئاسي الفرنسي منذ تعديل ديجول عام:", opts:["1946","1958","1962","1971"], ans:2, why:"الصح (ج) 1962." },
+        { type:'mcq', q:"يأخذ النظام شبه الرئاسي من النظام البرلماني:", opts:["انتخاب الرئيس وغياب الوزارة","تنفيذية من عضوين وتعاون ورقابة متبادلة","فصل جامد","وراثة العرش"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"سُمي النظام شبه الرئاسي بهذا الاسم بسبب:", opts:["إلغاء البرلمان","تعاظم اختصاصات الرئيس التنفيذية","مسؤوليته أمام البرلمان","الجنسية"], ans:1, why:"الصح (ب)." },
+        { type:'tf', q:"النظام الإنجليزي دستوري نيابي قائم على فصل السلطات.", ans:true, why:"صح." },
+        { type:'tf', q:"كل أعضاء مجلس اللوردات منتخبون بالكامل.", ans:false, why:"خطأ: الأصل الوراثة والتعيين." },
+        { type:'tf', q:"مجلس العموم يمثل عامة الشعب.", ans:true, why:"صح." },
+        { type:'tf', q:"يمارس الملك في إنجلترا وظيفة تنفيذية فعلية.", ans:false, why:"خطأ: يملك ولا يحكم." },
+        { type:'tf', q:"تقع مسؤولية الإجراء الملكي على الوزير الموقع.", ans:true, why:"صح." },
+        { type:'tf', q:"مسؤولية الوزارة الإنجليزية تضامنية فقط.", ans:false, why:"خطأ: تضامنية وفردية." },
+        { type:'tf', q:"الوزير الجامع بين الوزارة والبرلمان يحق له التصويت.", ans:true, why:"صح: بصفته عضواً منتخباً." },
+        { type:'tf', q:"يُمنع الوزير غير العضو من حضور جلسات البرلمان.", ans:false, why:"خطأ: يحضر ويناقش دون تصويت." },
+        { type:'tf', q:"لا يحق للوزارة اقتراح القوانين.", ans:false, why:"خطأ: يحق لها لأنها أدرى بالواقع." },
+        { type:'tf', q:"يمارس الملك حق الاعتراض على القوانين بكثرة.", ans:false, why:"خطأ: لا يستخدمه عادة احتراماً للديمقراطية." },
+        { type:'tf', q:"يصدق البرلمان الإنجليزي على المعاهدات.", ans:true, why:"صح." },
+        { type:'tf', q:"يقر البرلمان الميزانية ويصدق على إعلان الحرب.", ans:true, why:"صح." },
+        { type:'tf', q:"تكفي الوزارة الإنجليزية أغلبية بسيطة للشرعية.", ans:false, why:"خطأ: أغلبية مطلقة (50%+1)." },
+        { type:'tf', q:"الحل الوزاري يكون بطلب الوزارة من الملك.", ans:true, why:"صح." },
+        { type:'tf', q:"الحل الرئاسي يكون بطلب رئيس الوزراء.", ans:false, why:"خطأ: من الملك تلقائياً." },
+        { type:'tf', q:"مجلسا الكونجرس الأمريكي منتخبان ديمقراطياً.", ans:true, why:"صح." },
+        { type:'tf', q:"يمثل مجلس الشيوخ الأمريكي وحدة الشعب.", ans:false, why:"خطأ: يمثل الولايات." },
+        { type:'tf', q:"يوجد في أمريكا منصب رئيس وزراء.", ans:false, why:"خطأ: الرئيس وحده." },
+        { type:'tf', q:"يعين الرئيس الأمريكي مساعديه ويقيلهم بنفسه.", ans:true, why:"صح." },
+        { type:'tf', q:"يُسقط الكونجرس الرئيس لخلاف سياسي.", ans:false, why:"خطأ: المساءلة أمامه جنائية فقط." },
+        { type:'tf', q:"إن لم يقر الكونجرس القانون المعترض عليه نفذ.", ans:false, why:"خطأ: يصير كأن لم يكن." },
+        { type:'tf', q:"يحق للرئيس الأمريكي اقتراح القوانين (حسب المحاضرة).", ans:true, why:"صح." },
+        { type:'tf', q:"يشارك الكونجرس فعلياً في اختيار كل المساعدين.", ans:false, why:"خطأ: لا يمارس ذلك واقعياً." },
+        { type:'tf', q:"شبه الرئاسي يأخذ خاصيتين رئاسيتين وواحدة برلمانية.", ans:false, why:"خطأ: العكس." },
+        { type:'tf', q:"رئيس النظام شبه الرئاسي رئيس شرفي.", ans:false, why:"خطأ: اختصاصاته التنفيذية واسعة." }
+      ],
+      11: [
+        { type:'mcq', q:"المؤسستان التشريعية والتنفيذية هما:", opts:["قوى غير رسمية","قوى رسمية","جماعات مصالح","رأي عام"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"الفرق بين هدف الحزب وجماعة الضغط:", opts:["التمويل","رؤية للمجتمع كله مقابل مصالح الأعضاء","التظاهر","مجتمع غير تعددي"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"الأصل في الأحزاب السياسية هو:", opts:["الاحتكار","التعدد","إلغاء المعارضة","التماثل"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"الوسيلة الرئيسية للحزب السياسي:", opts:["الإضراب","الانتخابات","اللوبي","الضغط فقط"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"ترتبط أحزاب البرامج بـ:", opts:["الحزب الواحد","الثنائية الحزبية","تعددية أيديولوجية","اللاحزبية"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"الحزبان الرئيسيان في بريطانيا:", opts:["ديمقراطي وجمهوري","العمال والمحافظين","فاشي وشيوعي","ليبرالي واشتراكي"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"الحزبان الأمريكيان (الديمقراطي والجمهوري):", opts:["شموليان","ليبراليان متشابهان","فئويان","يمين ويسار متطرفان"], ans:1, why:"الصح (ب) كزجاجتين فارغتين تختلفان في اللاصقة." },
+        { type:'mcq', q:"ترتبط أحزاب الأيديولوجيات بـ:", opts:["التعددية الحزبية","الحزب الأوحد","الثنائية","وصاية قضائية"], ans:0, why:"الصح (أ)." },
+        { type:'mcq', q:"من أمثلة التعددية الحزبية الأيديولوجية:", opts:["إيطاليا وفرنسا","أمريكا وبريطانيا","السويد والنرويج","كندا وأستراليا"], ans:0, why:"الصح (أ)." },
+        { type:'mcq', q:"الأغلبية المطلقة لتشكيل الوزارة منفرداً هي:", opts:["40%","50% + 1","66%","75%"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"سبب هشاشة الحكومة الائتلافية:", opts:["غياب البرلمان","عدم التجانس الأيديولوجي","اللوبي","احتكار الإعلام"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"من سمات نظام الحزب الواحد:", opts:["تداول سلمي","احتكار وفرض بالإرهاب","إعلام محايد","معارضة مستقلة"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"«الرجل رقم واحد» في النظم الشمولية:", opts:["مساوٍ للمكتب السياسي","تابع للنقابات","فوق الأقلية والحزب والمجتمع","خاضع للرأي العالمي"], ans:2, why:"الصح (ج)." },
+        { type:'mcq', q:"استمر حكم الحزب الشيوعي السوفيتي خلال:", opts:["1914 – 1989","1917 – 1991","1922 – 1945","1933 – 1990"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"انتهت النازية والفاشية بنهاية الحرب العالمية الثانية عام:", opts:["1939","1945","1952","1991"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"النقابات والجمعيات النسائية والبيئية تُعد:", opts:["مؤسسات تنفيذية","جماعات ضغط","أحزاب شمولية","هيئات دبلوماسية"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"مطالبة الجمعيات النسائية بحقوق المرأة هدف:", opts:["مادي","معنوي","عسكري","ضريبي"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"من الوسائل غير المشروعة لجماعات الضغط:", opts:["قناة تلفزيونية","تظاهر سلمي","رشوة المسؤولين","مقالات"], ans:2, why:"الصح (ج)." },
+        { type:'mcq', q:"ظاهرة تنفرد بها الحياة السياسية الأمريكية:", opts:["الحزب الأوحد","اللوبي","الائتلاف","رأي كامن دائم"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"هدف جماعات اللوبي هو:", opts:["استقالة الأعضاء","التصويت لصالح الممولين","الإضرابات","الدساتير"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"من أشهر أمثلة اللوبي الأمريكي:", opts:["الجامعات","إيباك ومنتجو السلاح","مزارعو أوروبا","البلديات"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"تعريف الرأي العام هو:", opts:["قرارات البرلمان","اتجاهات سائدة لقطاعات واسعة تجاه قضية","برامج المعارضة","تقارير الضغط"], ans:1, why:"الصح (ب)." },
+        { type:'mcq', q:"موقف الرأي المصري من البطالة رأي عام:", opts:["إقليمي","محلي","عالمي","عابر للحدود"], ans:1, why:"الصح (ب) شعب واحد." },
+        { type:'mcq', q:"موقف شيعة العراق من صدام وقت حكمه رأي:", opts:["ظاهر","كامن (مستتر)","إقليمي معلن","مؤسسي"], ans:1, why:"الصح (ب) خوفاً." },
+        { type:'mcq', q:"رأي المصريين في ارتفاع أسعار الوقود رأي عام:", opts:["دائم","مؤقت","أيديولوجي","شمولي"], ans:1, why:"الصح (ب) قضية طارئة." },
+        { type:'tf', q:"القوى غير الرسمية هي الأحزاب والضغط والرأي العام.", ans:true, why:"صح." },
+        { type:'tf', q:"لا يوجد تفاعل بين القوى الرسمية وغير الرسمية.", ans:false, why:"خطأ: تفاعلها يحقق الاتزان السياسي." },
+        { type:'tf', q:"يقتصر الحزب السياسي على مصالح فئة محددة.", ans:false, why:"خطأ: يعنى بالمجتمع كله." },
+        { type:'tf', q:"الثنائية الحزبية تعني تناوب حزبين بين الحكم والمعارضة.", ans:true, why:"صح." },
+        { type:'tf', q:"الحزبان الأمريكيان مختلفان جذرياً أيديولوجياً.", ans:false, why:"خطأ: ليبراليان متشابهان." },
+        { type:'tf', q:"تتراوح التعددية الأيديولوجية من الفاشية إلى الشيوعية.", ans:true, why:"صح." },
+        { type:'tf', q:"يسهل دائماً حصول حزب على الأغلبية في التعددية.", ans:false, why:"خطأ: يصعب، فتلجأ للائتلاف." },
+        { type:'tf', q:"الحكومة الائتلافية صلبة وطويلة العمر.", ans:false, why:"خطأ: هشة لعدم التجانس." },
+        { type:'tf', q:"يسمح نظام الحزب الواحد بوجود معارضة.", ans:false, why:"خطأ: يحتكر الحياة السياسية." },
+        { type:'tf', q:"الزعيم الشمولي ينكل بمعارضيه كأعداء للشعب.", ans:true, why:"صح." },
+        { type:'tf', q:"استمر حكم هتلر في ألمانيا حتى 1945.", ans:true, why:"صح: 1933–1945." },
+        { type:'tf', q:"ارتبطت فاشية إيطاليا بموسوليني.", ans:true, why:"صح: 1922–1945." },
+        { type:'tf', q:"غاب نظام الحزب الواحد عن دول العالم الثالث.", ans:false, why:"خطأ: عرفته معظم دوله بعد الاستقلال." },
+        { type:'tf', q:"جماعات الضغط سياسية الهدف غير سياسية الوسيلة.", ans:false, why:"خطأ: العكس تماماً." },
+        { type:'tf', q:"قد تكون القبائل والعائلات الكبيرة جماعات ضغط.", ans:true, why:"صح: في المجتمعات التقليدية." },
+        { type:'tf', q:"مطالبة العمال برفع الأجور هدف معنوي.", ans:false, why:"خطأ: هدف مادي." },
+        { type:'tf', q:"إنشاء قناة تلفزيونية وسيلة مشروعة للضغط.", ans:true, why:"صح." },
+        { type:'tf', q:"لا تدعم جماعات الضغط مرشحين للبرلمان.", ans:false, why:"خطأ: قد تدعمهم على قوائم الأحزاب." },
+        { type:'tf', q:"وسائل جماعات الضغط مشروعة دائماً.", ans:false, why:"خطأ: قد تلجأ للاغتيال والرشوة." },
+        { type:'tf', q:"يستهدف اللوبي الأمريكي أعضاء الكونجرس.", ans:true, why:"صح." },
+        { type:'tf', q:"ممولو اللوبي حكومات أجنبية فقط.", ans:false, why:"خطأ: ودول ومؤسسات اقتصادية كبرى." },
+        { type:'tf', q:"يقتصر الرأي العام على داخل دولة واحدة.", ans:false, why:"خطأ: قد يكون إقليمياً أو عالمياً." },
+        { type:'tf', q:"الرأي العالمي تجاه أنفلونزا الطيور رأي كامن.", ans:false, why:"خطأ: ظاهر." },
+        { type:'tf', q:"ينشأ الرأي العام الكامن غالباً بدافع الخوف.", ans:true, why:"صح." },
+        { type:'tf', q:"الأحزاب والتشريعية كلاهما قوة غير رسمية.", ans:false, why:"خطأ: التشريعية قوة رسمية." }
+      ]
+    };
+
+    /* ============================================================
+       4. MOCK EXAMS DATA (Exam 1 & Exam 2 - 50 questions each)
+       ============================================================ */
+    const mockExams = {
+      1: [
+        { type:'mcq', q:"تتفق كافة النظم الليبرالية في البعدين ......... لفصل السلطات.", opts:["التنظيميين","القانونيين","التاريخيين","لا شيء مما سبق"], ans:0, why:"التنظيميين (الوظيفي والعضوي) متفق عليهما؛ القانوني هو محل الاختلاف." },
+        { type:'mcq', q:"صاحب السلطة الأصيل هو:", opts:["الحاكم","الحكومة","الدولة","البرلمان"], ans:2, why:"الدولة صاحبة السلطة، والباقي يمارسها لحسابها." },
+        { type:'mcq', q:"يعبر قانون التراكب عن:", opts:["حرص الدولة على ذاتيتها","الاتجاه للاتحاد مع الغير","اللامركزية الإدارية","لا شيء مما سبق"], ans:1, why:"(أ) قانون الذاتية، (ج) تفويض داخلي." },
+        { type:'mcq', q:"تُعد ......... من الدول التي تأخذ باللامركزية الإدارية.", opts:["الولايات المتحدة","مصر","الاتحاد السوفيتي السابق","لا شيء مما سبق"], ans:1, why:"مصر دولة بسيطة؛ أمريكا والسوفيتي اتحاديتان." },
+        { type:'mcq', q:"السلطة السياسية ظاهرة عارضة مؤقتة وفقاً للأيديولوجية:", opts:["الليبرالية","الفاشية","الماركسية","النازية"], ans:2, why:"ترتبط بالملكية الخاصة عند ماركس." },
+        { type:'mcq', q:"الملك في النظام الإنجليزي:", opts:["يملك ويحكم","يحكم ولا يملك","يملك ولا يحكم","لا شيء مما سبق"], ans:2, why:"لا يمارس تنفيذاً فعلياً ولا يُسأل." },
+        { type:'mcq', q:"ينسب مبدأ سيادة الأمة إلى:", opts:["مونتسكيو","جون لوك","بودان","ميل"], ans:1, why:"مونتسكيو للشرعية والفصل، وبودان للسيادة." },
+        { type:'mcq', q:"تُسمى الدساتير التي لا تُعدل إلا بجمعية تأسيسية:", opts:["مرنة","عرفية","جامدة","لا شيء مما سبق"], ans:2, why:"المرنة تُعدل عادياً، والعرفية وصف للتدوين." },
+        { type:'mcq', q:"«دولة حارسة الليل» من أفكار:", opts:["الماركسية","الليبرالية","الفاشية","الشمولية"], ans:1, why:"الباقي دول متدخلة." },
+        { type:'mcq', q:"يمثل مجلس الشيوخ الأمريكي:", opts:["وحدة الشعب","الولايات","البارونات","البرجوازية"], ans:1, why:"وحدة الشعب للنواب." },
+        { type:'mcq', q:"نشأ مجلس العموم إثر صراع بين الملك و:", opts:["البارونات","الكنيسة","البرجوازية","اللوردات"], ans:2, why:"البارونات أصل مجلس اللوردات." },
+        { type:'mcq', q:"من أمثلة المجتمعات متنوعة العرقيات:", opts:["اليابان","تونس","السعودية","لا شيء مما سبق"], ans:3, why:"اليابان وتونس والسعودية مجتمعات متجانسة." },
+        { type:'mcq', q:"تتمثل السلطة التنفيذية في النظام الرئاسي في:", opts:["الرئيس والوزارة","الرئيس وحده","الوزارة وحدها","الكونجرس"], ans:1, why:"لا وزارة مستقلة في النظام الرئاسي." },
+        { type:'mcq', q:"النظام الفرنسي منذ 1962 نموذج للنظم:", opts:["البرلمانية","الرئاسية","شبه الرئاسية","حكومة الجمعية"], ans:2, why:"يجمع خصائص النظامين." },
+        { type:'mcq', q:"النقابات العمالية من:", opts:["الأحزاب","جماعات الضغط","القوى الرسمية","اللوبي الأمريكي"], ans:1, why:"هدفها مصالح الأعضاء لا الحكم." },
+        { type:'mcq', q:"الركن المعنوي للإقليم هو:", opts:["مساحة الأرض","ارتباط الشعب به كوطن","احتكار القوة","الشرعية"], ans:1, why:"(أ) المادي، (ج، د) للسلطة." },
+        { type:'mcq', q:"الوظيفة القضائية ......... من الوظائف السياسية.", opts:["تُعد","لا تُعد","أهم","لا شيء مما سبق"], ans:1, why:"لأنها حكم لا تصنع القواعد." },
+        { type:'mcq', q:"انفصلت إريتريا عن إثيوبيا عام:", opts:["1990","1991","1993","1994"], ans:2, why:"1991 السوفيتي، 1994 رواندا." },
+        { type:'mcq', q:"تنشأ الكونفيدرالية بمقتضى:", opts:["دستور","معاهدة","قانون","لائحة"], ans:1, why:"الدستور للفيدرالية." },
+        { type:'mcq', q:"نظام حكومة الجمعية نموذجه الرئيسي:", opts:["السويسري","الإنجليزي","الأمريكي","الفرنسي"], ans:0, why:"الإنجليزي برلماني والأمريكي رئاسي." },
+        { type:'mcq', q:"أعلى التشريعات في الدولة:", opts:["القوانين","اللوائح","الدستور","المراسيم"], ans:2, why:"الدستور هو أبو القوانين." },
+        { type:'mcq', q:"الأحزاب المتشابهة أيديولوجياً المختلفة في الوسائل هي أحزاب:", opts:["الأيديولوجيات","البرامج","الشمولية","لا شيء مما سبق"], ans:1, why:"الأيديولوجيات متباينة فكرياً." },
+        { type:'mcq', q:"«الأممية البروليتارية» تمثل رؤية الماركسية في المجال:", opts:["السياسي","الاقتصادي","الاجتماعي","الدولي"], ans:3, why:"دولة عمال عالمية." },
+        { type:'mcq', q:"القرار الذي يخاطب أشخاصاً بذواتهم هو القرار:", opts:["السياسي","الإداري","التشريعي","الدستوري"], ans:1, why:"السياسي والتشريعي عام مجرد." },
+        { type:'mcq', q:"الرأي العام العربي تجاه القضية الفلسطينية رأي عام:", opts:["محلي","إقليمي","عالمي","كامن"], ans:1, why:"لأنه يشمل عدة شعوب متجاورة." },
+        { type:'mcq', q:"حق الملك في الاعتراض على القوانين في إنجلترا:", opts:["يستخدمه دائماً","لا يستخدمه عادة","غير موجود أصلاً","لا شيء مما سبق"], ans:1, why:"احتراماً للديمقراطية." },
+        { type:'mcq', q:"من اختصاصات البرلمان الإنجليزي التنفيذية:", opts:["اقتراح القوانين","إقرار الميزانية","حل البرلمان","تعيين القضاة"], ans:1, why:"الاقتراح والحل حقوق للتنفيذية." },
+        { type:'mcq', q:"السيادة صاغ مفهومها:", opts:["جورج سل","مونتسكيو","جان بودان","لوك"], ans:2, why:"سل للفيدرالية." },
+        { type:'mcq', q:"من جمهوريات القوقاز:", opts:["أوكرانيا","لاتفيا","أرمينيا","أوزبكستان"], ans:2, why:"أوكرانيا سلافية، لاتفيا بلطيق، أوزبكستان آسيا الوسطى." },
+        { type:'mcq', q:"صانع القرار في إعلان الحرب هم:", opts:["العسكريون","القضاة","الساسة","جماعات الضغط"], ans:2, why:"العسكريون يديرون ولا يقررون." },
+        { type:'tf', q:"لا تعتبر الوظيفة القضائية وظيفة سياسية.", ans:true, why:"صح: تفصل في منازعات محددة." },
+        { type:'tf', q:"لا يختلف مفهوم الدولة عن مفهوم الحكومة.", ans:false, why:"خطأ: الدولة صاحبة السلطة والحكومة تمارسها." },
+        { type:'tf', q:"لا يؤثر تغير الحكومة على التزامات الدولة.", ans:true, why:"صح: مبدأ الاستمرار." },
+        { type:'tf', q:"تعتبر الولايات المتحدة نموذجاً للتجانس بفعل وحدة الأصل.", ans:false, why:"خطأ: بفعل وحدة المصالح." },
+        { type:'tf', q:"تنشئ الكونفيدرالية شخصاً دولياً جديداً.", ans:false, why:"خطأ: تبقى الدول بشخصياتها." },
+        { type:'tf', q:"لا تعترف الماركسية بعالم الروح.", ans:true, why:"صح: فلسفة مادية." },
+        { type:'tf', q:"يملك ناخبو الدائرة إقالة النائب في النظم النيابية.", ans:false, why:"خطأ: لا إقالة قبل انتهاء المدة." },
+        { type:'tf', q:"يعتبر النظام شبه الرئاسي أقرب للنظم البرلمانية.", ans:true, why:"صح: رغم اسمه." },
+        { type:'tf', q:"لا توجد وزارة مستقلة في النظام الرئاسي.", ans:true, why:"صح: الرئيس وحده." },
+        { type:'tf', q:"تهدف جماعات الضغط إلى الوصول للحكم.", ans:false, why:"خطأ: تضغط دون سعي للحكم." },
+        { type:'tf', q:"لا يعد الدستور الإنجليزي مدوناً في وثيقة.", ans:true, why:"صح: دستور عرفي." },
+        { type:'tf', q:"يتميز الحزبان في أمريكا بتباين أيديولوجي حاد.", ans:false, why:"خطأ: ليبراليان متشابهان." },
+        { type:'tf', q:"تتعدد مراكز السلطة في الدولة البسيطة.", ans:false, why:"خطأ: مركز واحد فقط." },
+        { type:'tf', q:"لا يمكن وصف البيئة الدولية بالمجتمع الدولي.", ans:true, why:"صح: الصحيح الجماعة الدولية." },
+        { type:'tf', q:"ينسب مبدأ فصل السلطات إلى جون لوك.", ans:false, why:"خطأ: لمونتسكيو." },
+        { type:'tf', q:"تعتبر الحكومة الائتلافية غالباً حكومة هشة.", ans:true, why:"صح: لعدم التجانس الأيديولوجي." },
+        { type:'tf', q:"لا يشترط حصول الوزارة الإنجليزية على أغلبية البرلمان.", ans:false, why:"خطأ: يشترط الأغلبية المطلقة." },
+        { type:'tf', q:"يعد الضبط السياسي ظاهرة ثابتة خالدة.", ans:true, why:"صح: في كل المجتمعات." },
+        { type:'tf', q:"تقوم الليبرالية على المجتمع اللاطبقي.", ans:false, why:"خطأ: المجتمع الطبقي." },
+        { type:'tf', q:"يسأل الرئيس الأمريكي سياسياً أمام الكونجرس.", ans:false, why:"خطأ: جنائياً فقط، وسياسياً أمام الأمة." }
+      ],
+      2: [
+        { type:'mcq', q:"منظومة الأفكار المذهبية المتكاملة لتنظيم المجتمع هي:", opts:["الدستور","الأيديولوجية","النظام السياسي","الحزب"], ans:1, why:"تعريف الأيديولوجية." },
+        { type:'mcq', q:"الركن المادي للسلطة السياسية هو:", opts:["الشرعية","احتكار أدوات الإكراه","الإقليم","السيادة"], ans:1, why:"الشرعية ركن معنوي." },
+        { type:'mcq', q:"تجانس سويسرا مرده وحدة:", opts:["اللغة","الأصل","الدين","المصالح"], ans:3, why:"أجناسها ولغاتها مختلفة." },
+        { type:'mcq', q:"من معاني الحكومة في النظم البرلمانية:", opts:["الوزارة","الملك","القضاء","الأحزاب"], ans:0, why:"الباقي ليس معنى للحكومة." },
+        { type:'mcq', q:"مجموع المؤسسات السياسية الرسمية منظوراً إليها من خلال الأيديولوجية هو:", opts:["الحياة السياسية","النظام السياسي","الضبط السياسي","لا شيء مما سبق"], ans:1, why:"الحياة السياسية تضم غير الرسمية." },
+        { type:'mcq', q:"الحل الذي يقرره الملك من تلقاء نفسه هو الحل:", opts:["الوزاري","الرئاسي","القضائي","الشعبي"], ans:1, why:"الوزاري بطلب الوزارة." },
+        { type:'mcq', q:"الاعتراض التوقيفي يمارسه:", opts:["الكونجرس","الرئيس الأمريكي","المحكمة العليا","رئيس الوزراء"], ans:1, why:"ضد قوانين الكونجرس." },
+        { type:'mcq', q:"جماعة تحترف الضغط على أعضاء الكونجرس لحساب ممولين:", opts:["حزب","لوبي","رأي عام","نقابة"], ans:1, why:"ظاهرة أمريكية خاصة." },
+        { type:'mcq', q:"قائد الثورة البلشفية في روسيا:", opts:["ماركس","إنجلز","لينين","ستالين"], ans:2, why:"ماركس منظر، وستالين جاء بعده." },
+        { type:'mcq', q:"تفكك الاتحاد السوفيتي إلى ......... دولة:", opts:["12","14","15","16"], ans:2, why:"15 دولة في ديسمبر 1991." },
+        { type:'mcq', q:"الدساتير غير المدونة في وثيقة تسمى:", opts:["جامدة","عرفية","مرنة","مكتوبة"], ans:1, why:"المرونة والجمود يخصان التعديل." },
+        { type:'mcq', q:"التميز السياسي يعني:", opts:["فصل السلطات","انقسام المجتمع لحاكمين ومحكومين","التجانس القومي","لا شيء مما سبق"], ans:1, why:"تعريفه في المحاضرة." },
+        { type:'mcq', q:"من أمثلة الدول الفيدرالية:", opts:["مصر","تونس","الولايات المتحدة","اتحاد الجمهوريات العربية"], ans:2, why:"مصر وتونس بسيطتان واتحاد 1971 كونفيدرالي." },
+        { type:'mcq', q:"من نظم الحزب الواحد النظام:", opts:["البريطاني","النازي","الأمريكي","الإيطالي المعاصر"], ans:1, why:"الباقي تعددي أو ثنائي." },
+        { type:'mcq', q:"يختلف الحزب عن جماعة الضغط في:", opts:["الهدف","وجود أعضاء","العمل داخل المجتمع","لا شيء مما سبق"], ans:0, why:"الحزب هدفه سياسي والجماعة غير سياسي." },
+        { type:'mcq', q:"لكي تكتسب الوزارة الإنجليزية الشرعية تحتاج أغلبية:", opts:["بسيطة","مطلقة (50%+1)","الثلثين","لا شيء مما سبق"], ans:1, why:"نصاب تشكيل الوزارة." },
+        { type:'mcq', q:"يعتبر المجتمع الطبقي من سمات:", opts:["الماركسية","الليبرالية","الشيوعية","لا شيء مما سبق"], ans:1, why:"الماركسية لا طبقية." },
+        { type:'mcq', q:"اللوائح التنفيذية تضعها المؤسسة:", opts:["التشريعية","القضائية","التنفيذية","التأسيسية"], ans:2, why:"التشريعية تضع القوانين." },
+        { type:'mcq', q:"صاغ قانوني الذاتية والتراكب:", opts:["جان بودان","جورج سل","هوبز","روسو"], ans:1, why:"بودان للسيادة." },
+        { type:'mcq', q:"من اختصاصات الكونجرس (وفق المحاضرة):", opts:["إقالة المساعدين","حل الوزارة","التصديق على المعاهدات","الاعتراض التوقيفي"], ans:2, why:"الاعتراض حق الرئيس." },
+        { type:'mcq', q:"بدأ مؤخراً ......... جانب من أعضاء مجلس اللوردات.", opts:["توريث","انتخاب","إلغاء","لا شيء مما سبق"], ans:1, why:"نص المحاضرة." },
+        { type:'mcq', q:"الرأي العام المستتر هو الرأي:", opts:["الدائم","الكامن","العالمي","المؤقت"], ans:1, why:"لا يُعلن عنه غالباً خوفاً." },
+        { type:'mcq', q:"تسمى اللامركزية السياسية أيضاً:", opts:["الإدارة المحلية","الحكم المحلي","الكونفيدرالية","لا شيء مما سبق"], ans:1, why:"الإدارة المحلية للامركزية الإدارية." },
+        { type:'mcq', q:"ارتبط ديجول بتعديل الدستور الفرنسي عام:", opts:["1945","1958","1962","1971"], ans:2, why:"تعديل 1962 لنظام شبه رئاسي." },
+        { type:'mcq', q:"الشخصية الاعتبارية تعني تمتع الدولة بحقوق منها:", opts:["التقاضي","الاعتداء على الغير","إسقاط الديون","لا شيء مما سبق"], ans:0, why:"الباقي يخالف التزاماتها." },
+        { type:'mcq', q:"المانيفستو الشيوعي وفق المحاضرة صدر عام:", opts:["1847","1917","1924","1991"], ans:0, why:"وتاريخياً 1848." },
+        { type:'mcq', q:"تنشأ الفيدرالية بمقتضى:", opts:["معاهدة","دستور","استفتاء","عرف"], ans:1, why:"المعاهدة للكونفيدرالية." },
+        { type:'mcq', q:"تقوم العلاقة في النظام البرلماني على:", opts:["الاستقلال","التبعية","التعاون ووقف القوة بالقوة","لا شيء مما سبق"], ans:2, why:"الاستقلال رئاسي، والتبعية حكومة جمعية." },
+        { type:'mcq', q:"مقولة «ما من إنسان يتولى سلطة إلا ويستبد بها» لـ:", opts:["لوك","ماركس","مونتسكيو","ميل"], ans:2, why:"أساس فصل السلطات." },
+        { type:'mcq', q:"الوسيلة الرئيسية للحزب السياسي:", opts:["الإضراب","الانتخابات","الرشوة","التظاهر"], ans:1, why:"للوصول للمقاعد." },
+        { type:'tf', q:"لا تعتبر الكونفيدرالية دولة.", ans:true, why:"صح: اتحاد بين دول تبقى مستقلة." },
+        { type:'tf', q:"يقتصر التجانس القومي على وحدة اللغة والدين.", ans:false, why:"خطأ: قد يتحقق بوحدة المصالح." },
+        { type:'tf', q:"لا يختلف القرار السياسي عن القرار الإداري.", ans:false, why:"خطأ: عام مجرد مقابل فردي." },
+        { type:'tf', q:"تعتبر جماعات الضغط سياسية الوسائل غير سياسية الأهداف.", ans:true, why:"صح: تضغط لمصالح فئوية." },
+        { type:'tf', q:"تختفي شخصيات الدول الأعضاء دولياً في الفيدرالية.", ans:true, why:"صح: تظهر دولة واحدة." },
+        { type:'tf', q:"لا يجوز للوزير غير العضو حضور جلسات البرلمان.", ans:false, why:"خطأ: يحضر ويناقش دون تصويت." },
+        { type:'tf', q:"يعتبر النائب ممثلاً لدائرته وحدها.", ans:false, why:"خطأ: يمثل الأمة كلها." },
+        { type:'tf', q:"لا توجد سلطة عليا فوق الدول.", ans:true, why:"صح: الدول ذات سيادة." },
+        { type:'tf', q:"ترتبط أحزاب البرامج بالتعددية الأيديولوجية.", ans:false, why:"خطأ: بالثنائية الحزبية." },
+        { type:'tf', q:"تنتفي الحاجة للسلطة السياسية في المرحلة الشيوعية.", ans:true, why:"صح: تموت تلقائياً." },
+        { type:'tf', q:"يأخذ النظام شبه الرئاسي بخاصيتين من الرئاسي.", ans:false, why:"خطأ: من البرلماني خاصيتين." },
+        { type:'tf', q:"الإقليم هو وعاء السيادة.", ans:true, why:"صح: نطاق ممارستها." },
+        { type:'tf', q:"لا يعد العراق مجتمعاً متجانساً.", ans:true, why:"صح: متنوع عرقياً ومذهبياً." },
+        { type:'tf', q:"يجوز للائحة أن تخالف القانون.", ans:false, why:"خطأ: أدنى مرتبة." },
+        { type:'tf', q:"الوزارة الإنجليزية مسؤولة تضامنياً وفردياً.", ans:true, why:"صح: أمام البرلمان." },
+        { type:'tf', q:"تنفرد الحياة السياسية البريطانية بظاهرة اللوبي.", ans:false, why:"خطأ: الأمريكية." },
+        { type:'tf', q:"يقتصر دور العسكريين على الدفاع وإدارة الحرب.", ans:true, why:"صح: دون تدخل في السياسة." },
+        { type:'tf', q:"تعد اختصاصات المحافظ أصيلة.", ans:false, why:"خطأ: مفوضة من المركز." },
+        { type:'tf', q:"كانت ألمانيا النازية من نظم التعددية الحزبية.", ans:false, why:"خطأ: حزب واحد." },
+        { type:'tf', q:"لا يعد الرأي العام المؤقت مرتبطاً بقضية طارئة.", ans:false, why:"خطأ: المؤقت يرتبط بقضية طارئة." }
+      ]
+    };
+
+    /* ============================================================
+       5. APP STATE & FUNCTIONS
+       ============================================================ */
+    let currentSection = 'home';
+    let currentSummaryTab = 6;
+    let currentQChapter = 6;
+    let currentQFilter = 'all';
+    const qAnswers = {}; // key: `${chap}-${idx}` => selected value
+
+    let currentExamId = 1;
+    const examAnswers = { 1: {}, 2: {} };
+    const examSubmitted = { 1: false, 2: false };
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('poliSciTheme', isDark ? 'dark' : 'light');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem('poliSciTheme');
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeIcon').textContent = '☀️';
+      }
+    }
+
+    function navigate(section) {
+      currentSection = section;
+      ['home', 'summaries', 'questions', 'exams'].forEach(s => {
+        document.getElementById(`section-${s}`).classList.toggle('hidden', s !== section);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === section;
+        btn.className = `nav-btn ${btn.classList.contains('flex-1') ? 'flex-1 px-3 text-xs whitespace-nowrap' : 'px-4 text-sm'} py-2 rounded-xl font-bold transition-all ` +
+          (active
+            ? 'navy-gradient text-goldLight shadow'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-gold/10');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------- Summaries Rendering ---------- */
+    function renderSummaryTabs() {
+      const tabs = [
+        { id: 6, label: 'محاضرة 6' }, { id: 7, label: 'محاضرة 7' },
+        { id: 8, label: 'محاضرة 8' }, { id: 9, label: 'محاضرة 9' },
+        { id: 10, label: 'محاضرة 10' }, { id: 11, label: 'محاضرة 11' },
+        { id: 'review', label: '⭐ مراجعة سريعة' }
+      ];
+      document.getElementById('summaryTabs').innerHTML = tabs.map(t => `
+        <button onclick="selectSummaryTab(${typeof t.id === 'string' ? `'${t.id}'` : t.id})"
+          class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border transition-all ${
+            currentSummaryTab === t.id
+              ? 'navy-gradient text-goldLight border-gold/40 shadow'
+              : 'bg-white dark:bg-darkCard text-navy dark:text-slate-200 border-gold/20 dark:border-darkBorder hover:border-gold'
+          }">${t.label}</button>
+      `).join('');
+    }
+
+    function selectSummaryTab(id) {
+      currentSummaryTab = id;
+      renderSummaryTabs();
+      const data = summariesData[id];
+      document.getElementById('summaryContent').innerHTML = `
+        <div class="border-b border-gold/20 pb-4 mb-2">
+          <h3 class="text-xl sm:text-2xl font-black text-navy dark:text-goldLight">${data.title}</h3>
+        </div>
+        ${data.html}
+      `;
+    }
+
+    /* ---------- Question Bank Rendering ---------- */
+    function renderQChapterTabs() {
+      const chaps = [6, 7, 8, 9, 10, 11];
+      document.getElementById('qChapterTabs').innerHTML = chaps.map(c => `
+        <button onclick="selectQChapter(${c})"
+          class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border transition-all ${
+            currentQChapter === c
+              ? 'navy-gradient text-goldLight border-gold/40 shadow'
+              : 'bg-white dark:bg-darkCard text-navy dark:text-slate-200 border-gold/20 dark:border-darkBorder hover:border-gold'
+          }">المحاضرة ${c} (50)</button>
+      `).join('');
+    }
+
+    function selectQChapter(chap) {
+      currentQChapter = chap;
+      renderQChapterTabs();
+      renderQuestions();
+    }
+
+    function setQFilter(filter) {
+      currentQFilter = filter;
+      document.querySelectorAll('.qfilter-btn').forEach(btn => {
+        const active = btn.dataset.qfilter === filter;
+        btn.className = 'qfilter-btn px-4 py-1.5 rounded-xl text-xs font-bold transition-all ' +
+          (active ? 'gold-gradient text-navy shadow' : 'bg-cream dark:bg-darkBg text-slate-600 dark:text-slate-300 border border-gold/20');
+      });
+      renderQuestions();
+    }
+
+    function answerQuestion(chap, idx, val) {
+      qAnswers[`${chap}-${idx}`] = val;
+      renderQuestions();
+    }
+
+    function resetChapterQuiz() {
+      const list = questionBank[currentQChapter];
+      list.forEach((_, i) => delete qAnswers[`${currentQChapter}-${i}`]);
+      renderQuestions();
+    }
+
+    function updateQStats() {
+      const list = questionBank[currentQChapter];
+      let answered = 0, correct = 0;
+      list.forEach((item, i) => {
+        const key = `${currentQChapter}-${i}`;
+        if (qAnswers[key] !== undefined) {
+          answered++;
+          if (qAnswers[key] === item.ans) correct++;
+        }
+      });
+      const pct = Math.round((answered / list.length) * 100);
+      document.getElementById('qAnsweredCount').textContent = `${answered} / ${list.length}`;
+      document.getElementById('qCorrectCount').textContent = correct;
+      document.getElementById('qProgressText').textContent = `${pct}%`;
+      document.getElementById('qProgressBar').style.width = `${pct}%`;
+    }
+
+    function renderQuestions() {
+      const list = questionBank[currentQChapter];
+      updateQStats();
+      const letters = ['أ', 'ب', 'ج', 'د'];
+      let html = '';
+
+      list.forEach((item, idx) => {
+        if (currentQFilter !== 'all' && item.type !== currentQFilter) return;
+        const key = `${currentQChapter}-${idx}`;
+        const userAns = qAnswers[key];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === item.ans;
+
+        let optionsHtml = '';
+        if (item.type === 'mcq') {
+          optionsHtml = `<div class="grid sm:grid-cols-2 gap-2.5 mt-4">` + item.opts.map((opt, oi) => {
+            let cls = 'bg-cream dark:bg-darkBg border-gold/20 dark:border-darkBorder text-slateText dark:text-slate-200 hover:border-gold';
+            if (isAnswered) {
+              if (oi === item.ans) cls = 'bg-emerald-50 dark:bg-emerald-900/30 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
+              else if (oi === userAns) cls = 'bg-rose-50 dark:bg-rose-900/30 border-rose-500 text-rose-900 dark:text-rose-200 font-bold';
+              else cls = 'bg-slate-50 dark:bg-darkBg/40 border-slate-200 dark:border-darkBorder opacity-70';
+            }
+            return `<button onclick="answerQuestion(${currentQChapter}, ${idx}, ${oi})"
+              class="text-right p-3 rounded-xl border text-xs sm:text-sm transition-all flex items-start gap-2 ${cls}">
+              <span class="w-6 h-6 rounded-lg bg-navy/10 dark:bg-white/10 flex items-center justify-center font-bold text-xs shrink-0">${letters[oi]}</span>
+              <span>${opt}</span>
+            </button>`;
+          }).join('') + `</div>`;
+        } else {
+          optionsHtml = `<div class="flex gap-3 mt-4">` + [
+            { val: true, label: '✔️ صح' },
+            { val: false, label: '✖️ خطأ' }
+          ].map(b => {
+            let cls = 'bg-cream dark:bg-darkBg border-gold/20 dark:border-darkBorder text-slateText dark:text-slate-200 hover:border-gold';
+            if (isAnswered) {
+              if (b.val === item.ans) cls = 'bg-emerald-50 dark:bg-emerald-900/30 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
+              else if (b.val === userAns) cls = 'bg-rose-50 dark:bg-rose-900/30 border-rose-500 text-rose-900 dark:text-rose-200 font-bold';
+              else cls = 'opacity-60 border-slate-200 dark:border-darkBorder';
+            }
+            return `<button onclick="answerQuestion(${currentQChapter}, ${idx}, ${b.val})"
+              class="flex-1 sm:flex-none sm:px-8 py-2.5 rounded-xl border text-sm font-bold transition-all ${cls}">${b.label}</button>`;
+          }).join('') + `</div>`;
+        }
+
+        const feedbackHtml = isAnswered ? `
+          <div class="mt-4 p-4 rounded-2xl border ${isCorrect ? 'bg-emerald-50/80 dark:bg-emerald-900/20 border-emerald-300 dark:border-emerald-700' : 'bg-rose-50/80 dark:bg-rose-900/20 border-rose-300 dark:border-rose-700'}">
+            <p class="text-xs sm:text-sm font-extrabold mb-1 ${isCorrect ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'}">
+              ${isCorrect ? pickRandom(correctJokes) : pickRandom(wrongJokes)}
+            </p>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              <strong>الصح صح ليه والغلط غلط ليه؟</strong> ${item.why}
+            </p>
+          </div>
+        ` : '';
+
+        html += `
+          <div class="bg-white dark:bg-darkCard rounded-2xl p-5 border border-gold/20 dark:border-darkBorder shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-sm sm:text-base font-bold text-navy dark:text-white leading-relaxed">
+                <span class="inline-block ml-2 px-2.5 py-0.5 rounded-lg bg-cream dark:bg-darkBg border border-gold/30 text-gold text-xs font-black">${idx + 1}</span>
+                ${item.q}
+              </p>
+              <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full ${item.type === 'mcq' ? 'bg-navy/10 text-navy dark:bg-gold/15 dark:text-goldLight' : 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300'}">
+                ${item.type === 'mcq' ? 'اختيار' : 'صح/خطأ'}
+              </span>
+            </div>
+            ${optionsHtml}
+            ${feedbackHtml}
+          </div>
+        `;
+      });
+
+      document.getElementById('questionsList').innerHTML = html;
+    }
+
+    /* ---------- Mock Exams Rendering ---------- */
+    function selectExam(id) {
+      currentExamId = id;
+      [1, 2].forEach(n => {
+        const btn = document.getElementById(`examTab${n}`);
+        btn.className = 'px-6 py-3 rounded-2xl font-extrabold text-sm transition-all border ' +
+          (n === id
+            ? 'navy-gradient text-goldLight border-gold/40 shadow'
+            : 'bg-white dark:bg-darkCard text-navy dark:text-slate-200 border-gold/20 dark:border-darkBorder hover:border-gold');
+      });
+      renderExam();
+    }
+
+    function pickExamAnswer(idx, val) {
+      if (examSubmitted[currentExamId]) return;
+      examAnswers[currentExamId][idx] = val;
+      renderExam();
+    }
+
+    function submitExam() {
+      examSubmitted[currentExamId] = true;
+      renderExam();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetExam() {
+      examAnswers[currentExamId] = {};
+      examSubmitted[currentExamId] = false;
+      renderExam();
+    }
+
+    function renderExam() {
+      const list = mockExams[currentExamId];
+      const answers = examAnswers[currentExamId];
+      const submitted = examSubmitted[currentExamId];
+      const letters = ['أ', 'ب', 'ج', 'د'];
+
+      const answeredCount = Object.keys(answers).length;
+      document.getElementById('examProgressInfo').textContent = `تم الإجابة على ${answeredCount} من ${list.length} سؤالاً`;
+      document.getElementById('submitExamBtn').classList.toggle('hidden', submitted);
+
+      const banner = document.getElementById('examResultBanner');
+      if (submitted) {
+        let score = 0;
+        list.forEach((q, i) => { if (answers[i] === q.ans) score++; });
+        const pct = Math.round((score / list.length) * 100);
+        const msg = pct >= 90 ? "إمبراطور العلوم السياسية! الدرجة النهائية في جيبك 👑"
+                  : pct >= 75 ? "ممتاز جداً! فاضلك لمسة بسيطة وتقفل المادة 🔥"
+                  : pct >= 50 ? "كويس، بس راجع الشرح تحت عشان تقفل الفخاخ 💪"
+                  : "ولا يهمك، ده بروفة... ارجع للملخصات وهتفرمها المرة الجاية 📚";
+        banner.classList.remove('hidden');
+        banner.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-goldLight text-xs font-bold mb-1">نتيجة النموذج ${currentExamId === 1 ? 'الأول' : 'الثاني'}</p>
+              <h3 class="text-2xl sm:text-3xl font-black">${score} / ${list.length} (${pct}%)</h3>
+              <p class="text-sm text-slate-200 mt-1">${msg}</p>
+            </div>
+            <button onclick="resetExam()" class="px-5 py-2.5 rounded-xl gold-gradient text-navy font-extrabold text-sm self-start sm:self-center">إعادة النموذج</button>
+          </div>
+        `;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      document.getElementById('examQuestionsList').innerHTML = list.map((item, idx) => {
+        const userAns = answers[idx];
+        let optionsHtml = '';
+        if (item.type === 'mcq') {
+          optionsHtml = `<div class="grid sm:grid-cols-2 gap-2.5 mt-4">` + item.opts.map((opt, oi) => {
+            let cls = 'bg-cream dark:bg-darkBg border-gold/20 dark:border-darkBorder hover:border-gold';
+            if (!submitted && userAns === oi) cls = 'navy-gradient text-goldLight border-gold font-bold';
+            if (submitted) {
+              if (oi === item.ans) cls = 'bg-emerald-50 dark:bg-emerald-900/30 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
+              else if (oi === userAns) cls = 'bg-rose-50 dark:bg-rose-900/30 border-rose-500 text-rose-900 dark:text-rose-200 font-bold';
+              else cls = 'opacity-65 border-slate-200 dark:border-darkBorder';
+            }
+            return `<button onclick="pickExamAnswer(${idx}, ${oi})"
+              class="text-right p-3 rounded-xl border text-xs sm:text-sm transition-all flex items-start gap-2 ${cls}">
+              <span class="w-6 h-6 rounded-lg bg-black/10 dark:bg-white/10 flex items-center justify-center font-bold text-xs shrink-0">${letters[oi]}</span>
+              <span>${opt}</span>
+            </button>`;
+          }).join('') + `</div>`;
+        } else {
+          optionsHtml = `<div class="flex gap-3 mt-4">` + [{ val: true, label: '✔️ صح' }, { val: false, label: '✖️ خطأ' }].map(b => {
+            let cls = 'bg-cream dark:bg-darkBg border-gold/20 dark:border-darkBorder hover:border-gold';
+            if (!submitted && userAns === b.val) cls = 'navy-gradient text-goldLight border-gold font-bold';
+            if (submitted) {
+              if (b.val === item.ans) cls = 'bg-emerald-50 dark:bg-emerald-900/30 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
+              else if (b.val === userAns) cls = 'bg-rose-50 dark:bg-rose-900/30 border-rose-500 text-rose-900 dark:text-rose-200 font-bold';
+              else cls = 'opacity-65 border-slate-200 dark:border-darkBorder';
+            }
+            return `<button onclick="pickExamAnswer(${idx}, ${b.val})"
+              class="flex-1 sm:flex-none sm:px-8 py-2.5 rounded-xl border text-sm font-bold transition-all ${cls}">${b.label}</button>`;
+          }).join('') + `</div>`;
+        }
+
+        const reviewHtml = submitted ? `
+          <div class="mt-4 p-3.5 rounded-2xl border ${userAns === item.ans ? 'bg-emerald-50/70 dark:bg-emerald-900/20 border-emerald-300 dark:border-emerald-700' : 'bg-rose-50/70 dark:bg-rose-900/20 border-rose-300 dark:border-rose-700'} text-xs sm:text-sm leading-relaxed">
+            <strong>${userAns === item.ans ? '✔️ إجابة صحيحة:' : '✖️ إجابة خاطئة:'}</strong> ${item.why}
+          </div>
+        ` : '';
+
+        return `
+          <div class="bg-white dark:bg-darkCard rounded-2xl p-5 border border-gold/20 dark:border-darkBorder shadow-sm">
+            <p class="text-sm sm:text-base font-bold text-navy dark:text-white leading-relaxed">
+              <span class="inline-block ml-2 px-2.5 py-0.5 rounded-lg bg-cream dark:bg-darkBg border border-gold/30 text-gold text-xs font-black">${idx + 1}</span>
+              ${item.q}
+            </p>
+            ${optionsHtml}
+            ${reviewHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ---------- Init ---------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      navigate('home');
+      selectSummaryTab(6);
+      renderQChapterTabs();
+      setQFilter('all');
+      selectExam(1);
+    });
+  </script>
+</body>
+</html>
